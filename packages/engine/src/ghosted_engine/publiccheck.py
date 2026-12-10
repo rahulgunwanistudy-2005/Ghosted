@@ -37,7 +37,7 @@ class PublicChecker:
     async def run(self, raw_domain: str) -> PublicCheckResult:
         domain = normalise_domain(raw_domain)
         dns_task = asyncio.create_task(email_auth_findings(domain, self.dns_lookup))
-        signals, fetched, gaps = await self._crawl(domain)
+        signals, fetched, gaps = await crawl_signals(self.fetcher, f"https://{domain}/", domain)
         dns = await dns_task
         doors = detect_doors(domain, signals)
         friction = friction_hints(signals, doors)
@@ -63,45 +63,58 @@ class PublicChecker:
             coverage_gaps=gaps,
         )
 
-    async def _crawl(self, domain: str) -> tuple[list[PageSignals], list[str], list[str]]:
-        gaps: list[str] = []
-        signals: list[PageSignals] = []
-        fetched: list[str] = []
-        seen: set[str] = set()
-        async with self.fetcher.client() as client:
-            queue = [f"https://{domain}/"]
-            home_ok = False
-            while queue and len(fetched) < MAX_PAGES:
-                url = clean_url(queue.pop(0))
-                if url in seen or not same_site(url, domain):
-                    continue
-                seen.add(url)
-                try:
-                    page = await self.fetcher.get(client, url)
-                except ExternalCallError as exc:
-                    log.info("publiccheck.fetch_failed", url=url, reason=exc.reason)
-                    if url.endswith(f"{domain}/"):
-                        gaps.append(f"Home page could not be fetched ({exc.reason}).")
-                    continue
-                if page.status >= 400 or "html" not in page.content_type:
-                    continue
-                fetched.append(page.url)
-                sig = analyse_page(page.url, page.html)
-                signals.append(sig)
-                if not home_ok:
-                    home_ok = True
-                    candidates = (
-                        sig.pricing_links[:1]
-                        + sig.demo_links[:2]
-                        + sig.signup_links[:1]
-                        + sig.support_links[:1]
-                    )
-                    guessed = [f"https://{domain}{p}" for p in GUESSED_PATHS]
-                    queue.extend(candidates + guessed)
-        return signals, fetched, gaps
+
+async def crawl_signals(
+    fetcher: Fetcher, start_url: str, domain: str
+) -> tuple[list[PageSignals], list[str], list[str]]:
+    gaps: list[str] = []
+    signals: list[PageSignals] = []
+    fetched: list[str] = []
+    seen: set[str] = set()
+    root = start_url.rstrip("/")
+    async with fetcher.client() as client:
+        queue = [start_url]
+        home_ok = False
+        while queue and len(fetched) < MAX_PAGES:
+            url = clean_url(queue.pop(0))
+            if url in seen or not same_site(url, domain):
+                continue
+            seen.add(url)
+            try:
+                page = await fetcher.get(client, url)
+            except ExternalCallError as exc:
+                log.info("publiccheck.fetch_failed", url=url, reason=exc.reason)
+                if not home_ok and url.rstrip("/") == root:
+                    gaps.append(f"Home page could not be fetched ({exc.reason}).")
+                continue
+            if page.status >= 400 or "html" not in page.content_type:
+                continue
+            fetched.append(page.url)
+            sig = analyse_page(page.url, page.html)
+            signals.append(sig)
+            if not home_ok:
+                home_ok = True
+                candidates = (
+                    sig.pricing_links[:1]
+                    + sig.demo_links[:2]
+                    + sig.signup_links[:1]
+                    + sig.support_links[:1]
+                )
+                queue.extend(candidates + [f"{root}{p}" for p in GUESSED_PATHS])
+    return signals, fetched, gaps
 
 
-def detect_doors(domain: str, signals: list[PageSignals]) -> list[DetectedDoor]:
+async def detect_site(
+    fetcher: Fetcher, start_url: str, domain: str, extra_email_domains: tuple[str, ...] = ()
+) -> tuple[list[DetectedDoor], list[FrictionHint], list[str], list[str]]:
+    signals, fetched, gaps = await crawl_signals(fetcher, start_url, domain)
+    doors = detect_doors(domain, signals, extra_email_domains)
+    return doors, friction_hints(signals, doors), fetched, gaps
+
+
+def detect_doors(
+    domain: str, signals: list[PageSignals], extra_email_domains: tuple[str, ...] = ()
+) -> list[DetectedDoor]:
     all_emails: set[str] = set()
     for s in signals:
         all_emails |= s.emails
@@ -114,8 +127,22 @@ def detect_doors(domain: str, signals: list[PageSignals]) -> list[DetectedDoor]:
     signup_page = next(
         (s for s in signals if signup_link and s.url.rstrip("/") == signup_link.rstrip("/")), None
     )
-    sales = pick_email(all_emails, domain, SALES_LOCALPARTS)
-    support = pick_email(all_emails, domain, SUPPORT_LOCALPARTS)
+    sales = next(
+        (
+            e
+            for d in (domain, *extra_email_domains)
+            if (e := pick_email(all_emails, d, SALES_LOCALPARTS))
+        ),
+        None,
+    )
+    support = next(
+        (
+            e
+            for d in (domain, *extra_email_domains)
+            if (e := pick_email(all_emails, d, SUPPORT_LOCALPARTS))
+        ),
+        None,
+    )
 
     doors = [demo]
     doors.append(

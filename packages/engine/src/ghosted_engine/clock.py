@@ -18,6 +18,8 @@ def utcnow() -> datetime:
 class Clock(Protocol):
     def now(self) -> datetime: ...
 
+    def from_real(self, real: datetime) -> datetime: ...
+
     def to_real(self, sim: datetime) -> datetime: ...
 
     def real_seconds(self, sim_seconds: float) -> float: ...
@@ -27,6 +29,9 @@ class Clock(Protocol):
 class RealClock:
     def now(self) -> datetime:
         return utcnow()
+
+    def from_real(self, real: datetime) -> datetime:
+        return real
 
     def to_real(self, sim: datetime) -> datetime:
         return sim
@@ -66,6 +71,9 @@ class ManualClock:
 
     def now(self) -> datetime:
         return self.current
+
+    def from_real(self, real: datetime) -> datetime:
+        return real
 
     def advance(self, delta: timedelta) -> None:
         self.current = self.current + delta

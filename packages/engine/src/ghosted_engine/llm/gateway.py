@@ -81,7 +81,7 @@ def unwrap_definition_envelopes(value: object, names: frozenset[str]) -> object:
     return value
 
 
-def parse_output(content: str, schema: type[T]) -> T:
+def parse_output[T: BaseModel](content: str, schema: type[T]) -> T:
     raw = json.loads(extract_json(content))
     names = frozenset(schema.model_json_schema().get("$defs", {}).keys()) | {schema.__name__}
     return schema.model_validate(unwrap_definition_envelopes(raw, names))

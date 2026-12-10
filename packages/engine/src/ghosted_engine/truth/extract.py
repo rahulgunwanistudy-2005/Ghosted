@@ -56,6 +56,29 @@ EXAMPLE = (
 )
 
 _WS = re.compile(r"\s+")
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+_DIGIT = re.compile(r"\d")
+MIN_WORDS = 5
+MAX_RULE_WORDS = 45
+RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "security",
+        re.compile(r"\b(soc ?2|iso ?27001|hipaa|pci|penetration test|pen test|encrypt\w*)\b", re.I),
+    ),
+    ("pricing", re.compile(r"(€|\$|£)\s?\d|\d\s?(€|eur|usd|gbp)\b", re.I)),
+    ("trial", re.compile(r"\bfree trial\b|\bcredit card\b", re.I)),
+    ("refunds", re.compile(r"\brefund", re.I)),
+    (
+        "data_location",
+        re.compile(r"\b(data is stored|stored in|hosted in|data cent(re|er)s?|eu-\w+-\d)\b", re.I),
+    ),
+    ("integrations", re.compile(r"\b(integrat\w*|saml|sso|single sign-on)\b", re.I)),
+    (
+        "contract",
+        re.compile(r"\b(minimum term|cancel\w* at any time|notice period|auto-?renew\w*)\b", re.I),
+    ),
+    ("support", re.compile(r"\bsupport\b.*\b(hours|available|24/7|respond|response time)\b", re.I)),
+)
 
 
 def _norm(s: str) -> str:
@@ -80,6 +103,29 @@ def chunk(text: str, size: int = CHUNK_CHARS) -> list[str]:
 def quote_on_page(quote: str, page_text: str) -> bool:
     q = _norm(quote).strip(" .\"'")
     return len(q) >= 3 and q in _norm(page_text)
+
+
+def _is_heading(text: str) -> bool:
+    """Navigation labels and headings ('Support hours', 'Book a demo') are not claims."""
+    return len(text.split()) < MIN_WORDS and not _DIGIT.search(text)
+
+
+def rule_claims(page: PageText) -> list[ProposedClaim]:
+    """Verbatim sentences that hit a buyer topic. Rules first, so a status like 'SOC 2 audit
+    in progress' reaches the truth sheet even when the model skips it."""
+    out: list[ProposedClaim] = []
+    for block in page.text.split("\n"):
+        for sentence in _SENTENCE.split(block.strip()):
+            words = len(sentence.split())
+            if words < MIN_WORDS or words > MAX_RULE_WORDS or "·" in sentence or "|" in sentence:
+                continue
+            for topic, pattern in RULES:
+                if pattern.search(sentence):
+                    out.append(
+                        ProposedClaim(text=sentence, quote=sentence, url=page.url, topic=topic)
+                    )
+                    break
+    return out
 
 
 async def extract_claims(
@@ -109,6 +155,8 @@ async def extract_claims(
                 problems.append(f"{page.url}: extraction needs your review ({exc})")
                 continue
             for c in result.value.claims:
+                if _is_heading(c.text) or _is_heading(c.quote):
+                    continue
                 if not quote_on_page(c.quote, page.text):
                     log.info("truth.quote_not_on_page", url=page.url, quote=c.quote[:80])
                     continue
@@ -122,4 +170,11 @@ async def extract_claims(
                         text=c.text.strip(), quote=c.quote.strip(), url=page.url, topic=topic
                     )
                 )
+        covered = [_norm(c.quote).strip(" .") for c in claims if c.url == page.url]
+        for rc in rule_claims(page):
+            sentence = _norm(rc.quote)
+            if _norm(rc.text) in seen or any(q and q in sentence for q in covered):
+                continue
+            seen.add(_norm(rc.text))
+            claims.append(rc)
     return claims, problems

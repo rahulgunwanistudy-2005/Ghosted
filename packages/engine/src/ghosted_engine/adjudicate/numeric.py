@@ -76,46 +76,62 @@ def known_plans(claims: list[Claim]) -> set[str]:
     return out
 
 
+SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n+")
+
+
+def _compare(
+    segment: str, seg_plans: set[str], claim: Claim, names: set[str]
+) -> NumericFinding | None:
+    claim_text = f"{claim.text} {claim.quote}"
+    claim_plans = plans(claim_text, names)
+    if len(claim_plans) > 1:
+        return None
+    if claim_plans and seg_plans and not (claim_plans & seg_plans):
+        return None
+    if claim_plans and not seg_plans:
+        return None
+    seg_money, seg_counts = money(segment), counts(segment)
+    claim_money = money(claim_text)
+    if seg_money and claim_money and period(claim_text) == period(segment):
+        if seg_money & claim_money:
+            return NumericFinding(False, claim, f"price {sorted(seg_money)} matches the claim")
+        return NumericFinding(
+            True, claim, f"answer says {sorted(seg_money)}, claim says {sorted(claim_money)}"
+        )
+    claim_counts = counts(claim_text)
+    for unit, values in seg_counts.items():
+        if unit in claim_counts:
+            if values & claim_counts[unit]:
+                return NumericFinding(False, claim, f"{unit} {sorted(values)} matches the claim")
+            return NumericFinding(
+                True,
+                claim,
+                f"answer says {sorted(values)} {unit}, claim says {sorted(claim_counts[unit])} {unit}",
+            )
+    return None
+
+
 def numeric_check(
     question: str, answer: str, candidates: list[Claim], all_claims: list[Claim]
 ) -> NumericFinding | None:
-    """Return a finding only when the comparison is unambiguous: same plan (or a single
-    plan in play), same unit, same billing period. Otherwise defer to the model."""
+    """Compare each sentence of the answer with claims about the same plan, unit and billing
+    period. Any contradiction wins over matches elsewhere in the answer, because a correct
+    Starter price must not excuse a wrong Growth price. Ambiguous cases defer to the model."""
     names = known_plans(all_claims)
-    context_plans = plans(question + " " + answer, names)
-    ans_money = money(answer)
-    ans_period = period(answer)
-    ans_counts = counts(answer)
-
-    for claim in candidates:
-        claim_text = f"{claim.text} {claim.quote}"
-        claim_plans = plans(claim_text, names)
-        if claim_plans and context_plans and not (claim_plans & context_plans):
+    question_plans = plans(question, names)
+    contradicted: NumericFinding | None = None
+    supported: NumericFinding | None = None
+    for segment in (s for s in SENTENCE.split(answer) if s.strip()):
+        if not money(segment) and not counts(segment):
             continue
-        if len(claim_plans) > 1:
-            continue
-        if ans_money:
-            claim_money = money(claim_text)
-            if claim_money and period(claim_text) == ans_period:
-                if ans_money & claim_money:
-                    return NumericFinding(
-                        False, claim, f"price {sorted(ans_money)} matches the claim"
-                    )
-                return NumericFinding(
-                    True,
-                    claim,
-                    f"answer says {sorted(ans_money)}, claim says {sorted(claim_money)}",
-                )
-        claim_counts = counts(claim_text)
-        for unit, values in ans_counts.items():
-            if unit in claim_counts:
-                if values & claim_counts[unit]:
-                    return NumericFinding(
-                        False, claim, f"{unit} {sorted(values)} matches the claim"
-                    )
-                return NumericFinding(
-                    True,
-                    claim,
-                    f"answer says {sorted(values)} {unit}, claim says {sorted(claim_counts[unit])} {unit}",
-                )
-    return None
+        seg_plans = plans(segment, names) or question_plans
+        for claim in candidates:
+            finding = _compare(segment, seg_plans, claim, names)
+            if finding is None:
+                continue
+            if finding.contradicted and contradicted is None:
+                contradicted = finding
+            elif not finding.contradicted and supported is None:
+                supported = finding
+            break
+    return contradicted or supported

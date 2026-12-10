@@ -226,7 +226,15 @@ class FunnelFacts(BaseModel):
 
     monthly_inbound: dict[Door, float] = Field(default_factory=dict)
     win_rate: float = Field(default=0.2, ge=0, le=1)
-    deal_size: float = Field(default=6000.0, ge=0)
+    win_rate_by_door: dict[Door, float] = Field(
+        default_factory=dict, description="Overrides win_rate for a door, e.g. trials convert less."
+    )
+    deal_size: float = Field(
+        default=6000.0, ge=0, description="Annual contract value of a won deal."
+    )
+
+    def win_rate_for(self, door: Door) -> float:
+        return self.win_rate_by_door.get(door, self.win_rate)
 
 
 class Prediction(BaseModel):

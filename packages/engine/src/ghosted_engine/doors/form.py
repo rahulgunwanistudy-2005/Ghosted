@@ -10,7 +10,9 @@ from __future__ import annotations
 import re
 import secrets
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 import structlog
@@ -18,6 +20,7 @@ from playwright.async_api import ElementHandle, Page
 from playwright.async_api import Error as PlaywrightError
 from pydantic import BaseModel
 
+from ghosted_engine.clock import utcnow
 from ghosted_engine.domain import PersonaSpec
 from ghosted_engine.doors.browser import captcha_present, screenshot
 from ghosted_engine.errors import DoorBlocked, LLMNeedsReview, LLMUnavailable
@@ -82,6 +85,7 @@ class FieldInfo:
 @dataclass
 class FormRun:
     submitted: bool = False
+    submitted_at: datetime | None = None
     steps: list[str] = field(default_factory=list)
     blocked_reason: str | None = None
     error: str | None = None
@@ -119,7 +123,7 @@ def rule_value(f: FieldInfo, p: PersonaSpec, address: str, password: str) -> str
     if f.type == "checkbox":
         if re.search(r"(newsletter|marketing|updates|promotion|offers)", d):
             return False
-        return True if f.required else False
+        return bool(f.required)
     if f.type == "radio":
         return None
     if re.search(r"given|first", d):
@@ -175,7 +179,10 @@ class FormEngine:
         signup: bool,
         shop_id: str | None,
         run_kind: str,
+        on_submit: Callable[[datetime], Awaitable[None]] | None = None,
     ) -> FormRun:
+        """on_submit is called with the real time of the final submit click, before the page
+        answers, so replies that arrive instantly are timed against the true knock."""
         run = FormRun(url=url)
         started = time.monotonic()
 
@@ -239,6 +246,9 @@ class FormEngine:
             await self._fill(page, fields, values)
             step(f"Step {n}: filled {len(values)} of {len(fields)} fields")
             before_url, before_text = page.url, await page.inner_text("body")
+            run.submitted_at = utcnow()
+            if on_submit is not None:
+                await on_submit(run.submitted_at)
             await self._submit(form)
             step(f"Step {n}: submitted")
             outcome = await self._await_outcome(page, before_url, before_text, form)

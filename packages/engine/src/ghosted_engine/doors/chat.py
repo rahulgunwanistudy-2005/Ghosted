@@ -7,12 +7,14 @@ from __future__ import annotations
 import re
 import time
 from dataclasses import dataclass, field
+from datetime import datetime
 
 import structlog
 from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import Frame, Locator, Page
 
 from ghosted_engine.adjudicate.honest import offers_handoff
+from ghosted_engine.clock import utcnow
 from ghosted_engine.domain import BuyerQuestion
 from ghosted_engine.doors.browser import screenshot
 
@@ -58,6 +60,7 @@ class ChatAnswer:
 @dataclass
 class ChatRun:
     online: bool | None = None
+    first_asked_at: datetime | None = None
     answers: list[ChatAnswer] = field(default_factory=list)
     steps: list[str] = field(default_factory=list)
     error: str | None = None
@@ -105,6 +108,8 @@ class ChatEngine:
             t0 = time.monotonic()
             try:
                 await box.fill(q.text)
+                if run.first_asked_at is None:
+                    run.first_asked_at = utcnow()
                 await box.press("Enter")
             except PlaywrightError as exc:
                 run.error = f"could not send a message: {exc.message[:200]}"

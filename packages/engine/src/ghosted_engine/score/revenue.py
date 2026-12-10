@@ -46,12 +46,13 @@ class DecayModel(BaseModel):
 
 def _base(facts: FunnelFacts, door: Door) -> tuple[float, dict[str, float]]:
     n = facts.monthly_inbound.get(door, 0.0)
+    rate = facts.win_rate_for(door)
     inputs = {
         "monthly_inbound": n,
-        "win_rate_fast_reply": facts.win_rate,
+        "win_rate_fast_reply": rate,
         "deal_size": facts.deal_size,
     }
-    return n * facts.win_rate * facts.deal_size, inputs
+    return n * rate * facts.deal_size, inputs
 
 
 def leaks_for(
@@ -79,7 +80,7 @@ def leaks_for(
                     door=o.door,
                     title=title,
                     revenue_at_risk_monthly=round(risk, 2),
-                    formula="monthly inbound × win rate (fast reply) × deal size × (1 − response-time multiplier)",
+                    formula="monthly inbound × win rate (fast reply) × deal size (annual contract value) × (1 − response-time multiplier)",
                     inputs={**inputs, "response_time_multiplier": m},
                     sources=[HBR, CLAY],
                     severity=_severity(risk, base, m),
@@ -95,7 +96,7 @@ def leaks_for(
                         door=o.door,
                         title=f"Chat widget: {bad} answer{'s' if bad > 1 else ''} contradict{'s' if bad == 1 else ''} your own site",
                         revenue_at_risk_monthly=round(risk, 2),
-                        formula="monthly chats × win rate × deal size × share of answers contradicted × share who act on a wrong answer (assumption)",
+                        formula="monthly chats × win rate × deal size (annual contract value) × share of answers contradicted × share who act on a wrong answer (assumption)",
                         inputs={
                             **inputs,
                             "share_contradicted": round(share, 3),
@@ -122,7 +123,7 @@ def leaks_for(
                     door=o.door,
                     title=title,
                     revenue_at_risk_monthly=round(risk, 2),
-                    formula="monthly signups × win rate × deal size × share who never verify"
+                    formula="monthly signups × win rate × deal size (annual contract value) × share who never verify"
                     + (" (assumption)" if spam else ""),
                     inputs={**inputs, "share_never_verify": factor},
                     sources=["Seed inbox placement observed in this shop"]
