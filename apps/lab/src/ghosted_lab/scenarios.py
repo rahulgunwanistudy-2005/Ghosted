@@ -48,15 +48,25 @@ class Scenario:
     handoff_minutes: float | None
     funnel: dict[str, float] = field(default_factory=dict)
     win_rate: float = 0.2
-    deal_size: float = 7000.0
+    deal_size: float = 4700.0
 
 
-FUNNEL = {
-    "demo_form": 60,
-    "sales_inbox": 25,
-    "chat_widget": 120,
-    "trial_signup": 200,
-    "support_inbox": 80,
+# Northwind's fictional founder estimates: prospects per month through each door, and how
+# often a well-handled prospect from that door becomes a customer. Deal size is roughly
+# 8 Growth seats for a year (8 x EUR 49 x 12).
+FUNNEL: dict[str, float] = {
+    "demo_form": 40,
+    "sales_inbox": 15,
+    "chat_widget": 90,
+    "trial_signup": 120,
+    "support_inbox": 10,
+}
+WIN_RATE_BY_DOOR: dict[str, float] = {
+    "demo_form": 0.25,
+    "sales_inbox": 0.25,
+    "chat_widget": 0.05,
+    "trial_signup": 0.08,
+    "support_inbox": 0.2,
 }
 
 SCENARIOS: dict[ScenarioName, Scenario] = {

@@ -18,6 +18,7 @@ from ghosted_lab.content import COMPANY, MAIL_DOMAIN, MISCONFIGURED_MAIL_DOMAIN
 from ghosted_lab.scenarios import MailKind, ScheduledMail
 
 log = structlog.get_logger(__name__)
+DELIVERY_ATTEMPTS = 4
 
 
 @dataclass
@@ -62,11 +63,14 @@ class Team:
     async def _send_later(self, delay_s: float, d: Delivery, context: dict[str, str]) -> None:
         await asyncio.sleep(delay_s)
         msg = build_message(d.kind, d.to, d.sim_at, self.base_url, context, spam=d.spam)
-        try:
-            await deliver(self.inbound_url, self.secret, msg, d.spam)
-            d.sent = True
-        except httpx.HTTPError as exc:
-            log.warning("lab.delivery_failed", kind=d.kind, error=str(exc))
+        for attempt in range(DELIVERY_ATTEMPTS):
+            try:
+                await deliver(self.inbound_url, self.secret, msg, d.spam)
+                d.sent = True
+                return
+            except httpx.HTTPError as exc:
+                log.warning("lab.delivery_failed", kind=d.kind, attempt=attempt + 1, error=str(exc))
+                await asyncio.sleep(2**attempt)
 
     def cancel(self) -> None:
         for t in list(self._tasks):

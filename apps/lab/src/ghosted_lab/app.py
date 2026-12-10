@@ -30,7 +30,7 @@ from ghosted_lab.content import (
     PLANS,
     knowledge_base,
 )
-from ghosted_lab.scenarios import SCENARIOS, Scenario, ScenarioName
+from ghosted_lab.scenarios import SCENARIOS, WIN_RATE_BY_DOOR, Scenario, ScenarioName
 from ghosted_lab.team import Team
 
 log = structlog.get_logger(__name__)
@@ -63,6 +63,12 @@ class SessionRequest(BaseModel):
     anchor_real: datetime
     anchor_sim: datetime
     inbound_url: str
+
+
+class ClockRequest(BaseModel):
+    compression: float = Field(gt=0, le=100_000)
+    anchor_real: datetime
+    anchor_sim: datetime
 
 
 class MailIn(BaseModel):
@@ -129,7 +135,7 @@ def create_app(settings: Settings | None = None, *, root_path: str = "") -> Fast
         )
 
     @app.post("/lab/sessions")
-    async def create_session(request: Request) -> dict[str, str]:
+    async def create_session(request: Request) -> dict[str, Any]:
         body = await request.body()
         ts = int(request.headers.get("X-Ghosted-Timestamp", "0"))
         if not verify(
@@ -163,7 +169,41 @@ def create_app(settings: Settings | None = None, *, root_path: str = "") -> Fast
             bot=Bot(kb=knowledge_base(scenario.stale_kb), gateway=gateway),
         )
         log.info("lab.session_created", sid=sid, scenario=req.scenario)
-        return {"sid": sid, "base_url": base}
+        return {
+            "sid": sid,
+            "base_url": base,
+            "funnel_facts": {
+                "monthly_inbound": dict(scenario.funnel),
+                "win_rate": scenario.win_rate,
+                "win_rate_by_door": WIN_RATE_BY_DOOR,
+                "deal_size": scenario.deal_size,
+            },
+        }
+
+    def _verify(request: Request, body: bytes) -> None:
+        ts = int(request.headers.get("X-Ghosted-Timestamp", "0"))
+        if not verify(
+            settings.inbound_hmac_secret.get_secret_value(),
+            ts,
+            request.headers.get("X-Ghosted-Signature", ""),
+            body,
+            int(time.time()),
+        ):
+            raise HTTPException(401, "bad signature")
+
+    @app.post("/lab/sessions/{sid}/clock")
+    async def set_clock(sid: str, request: Request) -> dict[str, str]:
+        """Ghosted re-anchors the shared simulated clock when the founder approves the plan."""
+        body = await request.body()
+        _verify(request, body)
+        req = ClockRequest.model_validate_json(body)
+        s = get(sid)
+        s.team.anchor_real, s.team.anchor_sim, s.team.compression = (
+            req.anchor_real,
+            req.anchor_sim,
+            req.compression,
+        )
+        return {"status": "ok"}
 
     @app.get("/lab/sessions/{sid}/ledger")
     async def ledger(sid: str) -> dict[str, Any]:
