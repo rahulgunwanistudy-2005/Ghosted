@@ -31,7 +31,7 @@ extend-exclude = ["apps/web", "**/node_modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "PT", "N"]
-ignore = ["S101", "RUF001", "RUF002", "RUF003", "S311"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "S311", "E501", "N818", "UP046"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S", "ASYNC"]
@@ -53,3 +53,7 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "packages/engine/src"
+
+[[tool.mypy.overrides]]
+module = ["rank_bm25", "protego", "nh3"]
+ignore_missing_imports = true
