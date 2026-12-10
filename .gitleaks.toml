@@ -1,0 +1,8 @@
+title = "ghosted gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example env file holds empty values only"
+paths = ['''\.env\.example$''']

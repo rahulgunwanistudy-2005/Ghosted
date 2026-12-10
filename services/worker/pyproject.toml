@@ -1,0 +1,16 @@
+[project]
+name = "ghosted-worker"
+version = "0.1.0"
+description = "Ghosted job runner."
+requires-python = ">=3.12,<3.13"
+dependencies = ["ghosted-engine"]
+
+[project.scripts]
+ghosted-worker = "ghosted_worker.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghosted_worker"]

@@ -1,0 +1,55 @@
+[project]
+name = "ghosted-workspace"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["packages/engine", "services/api", "services/worker", "apps/lab", "evals"]
+
+[tool.uv.sources]
+ghosted-engine = { workspace = true }
+ghosted-api = { workspace = true }
+ghosted-worker = { workspace = true }
+ghosted-lab = { workspace = true }
+ghosted-evals = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "mypy>=1.13",
+  "ruff>=0.8",
+  "respx>=0.21",
+  "types-python-dateutil",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/web", "**/node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "PT", "N"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "ASYNC"]
+"evals/**" = ["S"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["packages/engine/tests", "services/api/tests", "services/worker/tests", "apps/lab/tests"]
+markers = [
+  "browser: needs Playwright Chromium",
+  "db: needs Postgres",
+  "llm: needs a live model provider",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "packages/engine/src"
