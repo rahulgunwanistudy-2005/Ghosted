@@ -22,7 +22,7 @@ Every call is recorded in `llm_calls` (provider, model, tokens, latency, cache h
 
 ## Decision: email
 
-- **Inbound:** a team-controlled domain on Cloudflare Email Routing, routed to an Email Worker. The worker reads `message.raw` (documented) and POSTs it to `/v1/inbound/email` with an HMAC-SHA256 signature. The Email Routing docs show `message.forward()` to verified addresses but do not show `fetch()` from the email handler; `fetch()` is a general Workers capability, and we verify it on the first deploy. Fallback: IMAP polling of a mailbox (`inbox/imap.py`). Limits as read: 25 MiB per message, 200 routing rules per domain.
+- **Inbound:** a team-controlled domain on Cloudflare Email Routing, routed to an Email Worker. The worker reads `message.raw` (documented) and POSTs it to `/api/inbound/email` with an HMAC-SHA256 signature. The Email Routing docs show `message.forward()` to verified addresses but do not show `fetch()` from the email handler; `fetch()` is a general Workers capability, and we verify it on the first deploy. Fallback: IMAP polling of a mailbox (`inbox/imap.py`). Limits as read: 25 MiB per message, 200 routing rules per domain.
 - **Outbound** (close-out notes, persona emails to sales and support inboxes): Resend free plan, 100 emails per day, 3,000 per month, 3 custom domains. Our volume is a handful per shop.
 - **Lab transport:** Northwind's simulated team builds real RFC 5322 MIME messages and POSTs them, signed, to the same inbound endpoint. The UI labels this "simulated transport". Parsing, correlation and classification are the production code paths.
 
