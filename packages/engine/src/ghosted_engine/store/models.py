@@ -123,6 +123,8 @@ class Shop(Base):
     mode: Mapped[str] = mapped_column(String(10))
     scenario: Mapped[str | None] = mapped_column(String(40))
     lab_session: Mapped[str | None] = mapped_column(String(40))
+    lab_base_url: Mapped[str | None] = mapped_column(Text)
+    prepare_status: Mapped[dict[str, Any]] = mapped_column(default=dict)
     state: Mapped[str] = mapped_column(String(20), default="draft", index=True)
     clock_mode: Mapped[str] = mapped_column(String(12), default="real")
     compression: Mapped[float] = mapped_column(Float, default=1.0)
@@ -158,10 +160,11 @@ class PredictionRow(Base):
 
 class DoorRun(Base):
     __tablename__ = "door_runs"
-    __table_args__ = (UniqueConstraint("shop_id", "door"),)
+    __table_args__ = (UniqueConstraint("shop_id", "door", "window"),)
     id: Mapped[uuid.UUID] = _id()
     shop_id: Mapped[uuid.UUID] = _fk("shops.id")
     door: Mapped[str] = mapped_column(String(20))
+    window: Mapped[str] = mapped_column(String(30), default="weekday_morning")
     state: Mapped[str] = mapped_column(String(20), default="pending")
     target: Mapped[str | None] = mapped_column(Text)
     vendor: Mapped[str | None] = mapped_column(String(80))
@@ -248,6 +251,7 @@ class VerdictRow(Base):
     shop_id: Mapped[uuid.UUID] = _fk("shops.id")
     door_run_id: Mapped[uuid.UUID | None] = _fk("door_runs.id", nullable=True)
     subject_type: Mapped[str] = mapped_column(String(20))
+    question: Mapped[str | None] = mapped_column(Text)
     subject_key: Mapped[str] = mapped_column(String(80))
     verdict: Mapped[str] = mapped_column(String(20))
     evidence: Mapped[list[Any]] = mapped_column(default=list)

@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     mime_encryption_key: SecretStr = SecretStr("")
     inbound_hmac_secret: SecretStr = SecretStr("")
 
-    persona_domain: str = "buyer.ghosted.invalid"
+    persona_domain: str = "fernhollow.example"
     persona_localpart: str = "buyer"
 
     llm_chain: str = "groq,openrouter,ollama"
@@ -46,6 +46,7 @@ class Settings(BaseSettings):
 
     lab_base_url: str = "http://localhost:8100"
     lab_compression: float = Field(default=1080.0, gt=0)
+    lab_bot_model: bool = False
     embedded_worker: bool = True
 
     http_timeout_s: float = 15.0

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Start your free trial{% endblock %}
+{% block main %}
+<h1>Start your 14-day free trial</h1>
+<p class="lede">No credit card needed.</p>
+<form method="post" action="{{ base }}/signup" style="max-width:520px">
+<label for="name">Full name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Create account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Thank you{% endblock %}
+{% block main %}
+{% if kind == "signup" %}<h1 data-outcome="signup-accepted">Check your email</h1><p>We sent you a link to verify your address.</p>
+{% elif kind == "verified" %}<h1 data-outcome="verified">Your email is verified</h1><p>Your trial has started.</p>
+{% else %}<h1 data-outcome="lead-accepted">Thanks, we got your message</h1><p>Someone from our team will be in touch.</p>{% endif %}
+{% endblock %}

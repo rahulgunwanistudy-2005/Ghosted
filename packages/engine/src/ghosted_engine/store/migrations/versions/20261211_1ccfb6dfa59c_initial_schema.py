@@ -1,8 +1,8 @@
 """initial schema
 
-Revision ID: e3e3e8369f62
+Revision ID: 1ccfb6dfa59c
 Revises:
-Create Date: 2026-12-11 02:35:52.558782
+Create Date: 2026-12-11 02:51:32.286913
 """
 
 from collections.abc import Sequence
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
-revision: str = "e3e3e8369f62"
+revision: str = "1ccfb6dfa59c"
 down_revision: str | None = None
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
@@ -203,6 +203,8 @@ def upgrade() -> None:
         sa.Column("mode", sa.String(length=10), nullable=False),
         sa.Column("scenario", sa.String(length=40), nullable=True),
         sa.Column("lab_session", sa.String(length=40), nullable=True),
+        sa.Column("lab_base_url", sa.Text(), nullable=True),
+        sa.Column("prepare_status", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column("state", sa.String(length=20), nullable=False),
         sa.Column("clock_mode", sa.String(length=12), nullable=False),
         sa.Column("compression", sa.Float(), nullable=False),
@@ -289,6 +291,7 @@ def upgrade() -> None:
         sa.Column("id", sa.UUID(), nullable=False),
         sa.Column("shop_id", sa.UUID(), nullable=False),
         sa.Column("door", sa.String(length=20), nullable=False),
+        sa.Column("window", sa.String(length=30), nullable=False),
         sa.Column("state", sa.String(length=20), nullable=False),
         sa.Column("target", sa.Text(), nullable=True),
         sa.Column("vendor", sa.String(length=80), nullable=True),
@@ -309,7 +312,7 @@ def upgrade() -> None:
         ),
         sa.ForeignKeyConstraint(["shop_id"], ["shops.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
-        sa.UniqueConstraint("shop_id", "door"),
+        sa.UniqueConstraint("shop_id", "door", "window"),
     )
     op.create_index(op.f("ix_door_runs_shop_id"), "door_runs", ["shop_id"], unique=False)
     op.create_table(
@@ -468,6 +471,7 @@ def upgrade() -> None:
         sa.Column("shop_id", sa.UUID(), nullable=False),
         sa.Column("door_run_id", sa.UUID(), nullable=True),
         sa.Column("subject_type", sa.String(length=20), nullable=False),
+        sa.Column("question", sa.Text(), nullable=True),
         sa.Column("subject_key", sa.String(length=80), nullable=False),
         sa.Column("verdict", sa.String(length=20), nullable=False),
         sa.Column("evidence", postgresql.JSONB(astext_type=sa.Text()), nullable=False),

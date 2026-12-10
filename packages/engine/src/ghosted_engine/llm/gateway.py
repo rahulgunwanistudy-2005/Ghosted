@@ -68,6 +68,25 @@ def wrap_untrusted(text: str) -> str:
     return f"<untrusted>\n{cleaned}\n</untrusted>"
 
 
+def unwrap_definition_envelopes(value: object, names: frozenset[str]) -> object:
+    """Small models sometimes wrap a nested object in {"<DefinitionName>": {...}}; undo that."""
+    if isinstance(value, dict):
+        if len(value) == 1:
+            ((key, inner),) = value.items()
+            if key in names and isinstance(inner, dict):
+                return unwrap_definition_envelopes(inner, names)
+        return {k: unwrap_definition_envelopes(v, names) for k, v in value.items()}
+    if isinstance(value, list):
+        return [unwrap_definition_envelopes(v, names) for v in value]
+    return value
+
+
+def parse_output(content: str, schema: type[T]) -> T:
+    raw = json.loads(extract_json(content))
+    names = frozenset(schema.model_json_schema().get("$defs", {}).keys()) | {schema.__name__}
+    return schema.model_validate(unwrap_definition_envelopes(raw, names))
+
+
 def extract_json(content: str) -> str:
     stripped = _FENCE.sub("", content.strip()).strip()
     start, end = stripped.find("{"), stripped.rfind("}")
@@ -175,7 +194,7 @@ class LLMGateway:
         for attempt in range(2):
             content = await self._post(req, spec, messages)
             try:
-                return req.schema.model_validate_json(extract_json(content))
+                return parse_output(content, req.schema)
             except (ValidationError, ValueError) as exc:
                 last_error = str(exc)[:600]
                 log.info("llm.repair", provider=spec.name, task=req.task, attempt=attempt)

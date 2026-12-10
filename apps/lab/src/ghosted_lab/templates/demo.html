@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Book a demo{% endblock %}
+{% block main %}
+<h1>Book a demo</h1>
+<div data-multistep-form style="max-width:520px">
+<form id="step1" aria-label="Step 1 of 2">
+<p><strong>Step 1 of 2</strong></p>
+<label for="ms-email">Work email</label><input id="ms-email" name="email" type="email" autocomplete="email" required>
+<button type="submit">Next</button>
+</form>
+<form id="step2" aria-label="Step 2 of 2" hidden>
+<p><strong>Step 2 of 2</strong></p>
+<label for="ms-first">First name</label><input id="ms-first" name="first_name" autocomplete="given-name" required>
+<label for="ms-last">Last name</label><input id="ms-last" name="last_name" autocomplete="family-name" required>
+<label for="ms-company">Company</label><input id="ms-company" name="company" autocomplete="organization" required>
+<label for="ms-size">Sales team size</label><select id="ms-size" name="team_size" required><option value="">Choose…</option><option>1-5</option><option>6-20</option><option>21-50</option><option>50+</option></select>
+<button type="submit">Request demo</button>
+</form>
+<p id="ms-done" role="status" hidden>Thanks! We received your request. Check your inbox.</p>
+<p id="ms-error" role="alert" hidden></p>
+</div>
+<script>
+(function(){
+  var s1 = document.getElementById("step1"), s2 = document.getElementById("step2");
+  s1.addEventListener("submit", function(e){ e.preventDefault(); s1.hidden = true; s2.hidden = false; document.getElementById("ms-first").focus(); });
+  s2.addEventListener("submit", function(e){
+    e.preventDefault();
+    var data = {email: document.getElementById("ms-email").value};
+    new FormData(s2).forEach(function(v, k){ data[k] = v; });
+    fetch("{{ base }}/api/leads", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(d.ok){ s2.hidden = true; document.getElementById("ms-done").hidden = false; }
+        else { var er = document.getElementById("ms-error"); er.textContent = d.error; er.hidden = false; }
+      });
+  });
+})();
+</script>
+{% endblock %}

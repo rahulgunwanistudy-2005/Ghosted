@@ -29,7 +29,7 @@ TOPICS = (
 )
 
 
-class _Claim(BaseModel):
+class ExtractedClaim(BaseModel):
     text: str = Field(description="One self-contained factual statement a buyer could ask about.")
     quote: str = Field(
         description="The exact sentence or phrase from the page that states it, copied verbatim."
@@ -37,8 +37,8 @@ class _Claim(BaseModel):
     topic: str
 
 
-class _Claims(BaseModel):
-    claims: list[_Claim]
+class ExtractedClaims(BaseModel):
+    claims: list[ExtractedClaim]
 
 
 SYSTEM = (
@@ -48,6 +48,11 @@ SYSTEM = (
     "in the claim text (for example 'Growth plan costs EUR 49 per seat per month'). Copy the quote "
     "verbatim from the page. Skip marketing adjectives, testimonials and anything not checkable. "
     f"Topic must be one of: {', '.join(TOPICS)}."
+)
+
+EXAMPLE = (
+    '{"claims": [{"text": "Starter plan costs EUR 29 per seat per month", '
+    '"quote": "Starter: \u20ac29 per seat per month.", "topic": "pricing"}]}'
 )
 
 _WS = re.compile(r"\s+")
@@ -93,7 +98,7 @@ async def extract_claims(
                         task="extract_claims",
                         system=SYSTEM,
                         user=user,
-                        schema=_Claims,
+                        schema=ExtractedClaims,
                         contains_private_content=False,
                         shop_id=shop_id,
                         run_kind=run_kind,
