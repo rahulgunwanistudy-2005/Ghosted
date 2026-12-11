@@ -46,6 +46,7 @@ from ghosted_engine.score.revenue import DecayModel, leaks_for
 from ghosted_engine.shop import machine
 from ghosted_engine.shop.context import Engine
 from ghosted_engine.shop.events import emit
+from ghosted_engine.shop.inbound import reclassify
 from ghosted_engine.shop.report import (
     adjudications_from,
     build_report,
@@ -253,9 +254,10 @@ async def start(engine: Engine, payload: dict[str, Any]) -> None:
         clock = engine.clock_for(shop)
         sim_now = clock.now()
         shop.knocked_at_sim = sim_now
-        shop.watch_until_sim = sim_now + timedelta(hours=shop.watch_hours)
         plan = ShopPlan.model_validate(shop.plan)
         windows = plan.windows[:1] if shop.mode == "lab" else plan.windows
+        last_knock_real = now if len(windows) == 1 else _next_friday_evening(now)
+        shop.watch_until_sim = clock.from_real(last_knock_real) + timedelta(hours=shop.watch_hours)
         for window in windows:
             for door in plan.doors:
                 stmt = (
@@ -404,13 +406,16 @@ async def knock(engine: Engine, payload: dict[str, Any]) -> None:
     if not took:
         async with engine.sm() as session:
             status = await outbox.status_of(session, f"knock:{run_id}")
-        if status == "uncertain":
+        if status in ("sending", "uncertain"):
+            # Only this job can hold the row, so 'sending' here means an earlier attempt of
+            # this same knock died mid-call. It may have reached the founder: never repeat.
             await _finish(
                 engine,
                 run_id,
                 DoorState.FAILED,
-                error="The worker stopped mid-knock; not repeated, to avoid a duplicate.",
+                error="The knock stopped part-way; not repeated, to avoid a duplicate.",
             )
+            await _maybe_watching(engine, shop.id)
         return
 
     allowlist = Allowlist(host_of(target) if target.startswith("http") else shop.domain)
@@ -421,10 +426,13 @@ async def knock(engine: Engine, payload: dict[str, Any]) -> None:
             await _knock_chat(engine, shop, run_id, target, plan, allowlist)
         else:
             await _knock_email(engine, shop, run_id, door, target, address)
-    except (ExternalCallError, GuardrailViolation) as exc:
+    except Exception as exc:
+        log.warning("knock.failed", door=door.value, error=f"{type(exc).__name__}: {exc}")
         async with engine.sm() as session, session.begin():
             await outbox.mark_failed(session, f"knock:{run_id}", str(exc), retryable=False)
-        await _finish(engine, run_id, DoorState.FAILED, error=str(exc))
+        await _finish(
+            engine, run_id, DoorState.FAILED, error=f"{type(exc).__name__}: {str(exc)[:300]}"
+        )
     await _maybe_watching(engine, shop.id)
 
 
@@ -705,15 +713,20 @@ async def watch_end(engine: Engine, payload: dict[str, Any]) -> None:
         ):
             return
         clock = engine.clock_for(shop)
-        if shop.state == ShopState.KNOCKING.value:
-            await queue.enqueue(
-                session,
-                "shop.watch_end",
-                f"watch_end:{shop.id}:{utcnow().timestamp():.0f}",
-                {"shop_id": str(shop.id)},
-                utcnow() + timedelta(seconds=10),
+        stuck = (
+            await session.execute(
+                select(DoorRun).where(
+                    DoorRun.shop_id == shop.id,
+                    DoorRun.state.in_([DoorState.PENDING.value, DoorState.KNOCKING.value]),
+                )
             )
-            return
+        ).scalars()
+        for r in stuck:
+            r.state = DoorState.FAILED.value
+            r.error = "The knock did not finish before the watch window ended."
+            emit(session, shop.id, "door.failed", clock.now(), door=r.door, error=r.error)
+        if shop.state == ShopState.KNOCKING.value:
+            shop.state = ShopState.WATCHING.value
         runs = (
             (await session.execute(select(DoorRun).where(DoorRun.shop_id == shop.id)))
             .scalars()
@@ -887,7 +900,15 @@ async def report(engine: Engine, payload: dict[str, Any]) -> None:
         facts = FunnelFacts.model_validate(shop.funnel_facts or {})
         decay = DecayModel.model_validate((shop.funnel_facts or {}).get("decay", {}))
         primary = [o for o, r in kept if r.window == "weekday_morning"]
-        leaks = leaks_for(primary, [], facts, decay)
+        unclassified = {
+            r.door
+            for r in runs
+            if r.first_human_reply_at_sim is None
+            and any(m.door_run_id == r.id and m.kind == ReplyKind.UNKNOWN.value for m in msgs)
+        }
+        leaks = [
+            lk for lk in leaks_for(primary, [], facts, decay) if lk.door.value not in unclassified
+        ]
         plan = ShopPlan.model_validate(shop.plan)
         detected = {d["door"]: d for d in shop.plan.get("detected", [])}
         booking = next((u for m in msgs for u in (m.links or {}).get("booking", [])), None)
@@ -908,6 +929,15 @@ async def report(engine: Engine, payload: dict[str, Any]) -> None:
             shop.mode == "lab",
             bool(engine.settings.seed_imap_user),
         )
+        for door_value in sorted(unclassified):
+            gaps.append(
+                CoverageGap(
+                    door=Door(door_value),
+                    what=f"{door_value.replace('_', ' ').capitalize()}: a reply could not be classified",
+                    why="The model was unavailable. Mark the reply as human or automated to finish "
+                    "this door; until then it carries no revenue estimate.",
+                )
+            )
         for door_value, why in disputed.items():
             gaps.append(
                 CoverageGap(
@@ -1176,6 +1206,10 @@ async def stop_for_guardrail(engine: Engine, payload: dict[str, Any], reason: st
             emit(session, shop.id, "shop.stopped", engine.clock_for(shop).now(), reason=reason)
 
 
+async def reclassify_message(engine: Engine, payload: dict[str, Any]) -> None:
+    await reclassify(engine, uuid.UUID(payload["message_id"]))
+
+
 HANDLERS: dict[str, Handler] = {
     "shop.prepare": prepare,
     "shop.start": start,
@@ -1186,6 +1220,7 @@ HANDLERS: dict[str, Handler] = {
     "shop.close": close,
     "outbox.closeouts": send_closeouts,
     "message.check_links": check_links,
+    "message.reclassify": reclassify_message,
 }
 
 __all__ = ["HANDLERS", "InvalidTransition", "lab_sim_anchor"]

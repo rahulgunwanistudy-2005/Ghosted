@@ -155,6 +155,11 @@ class ChatTurnOut(BaseModel):
     handoff: bool
 
 
+class ReplyKindIn(BaseModel):
+    kind: Literal["human", "auto_reply", "bot", "marketing", "bounce"]
+    reason: str = Field(default="", max_length=1000)
+
+
 class VerdictOut(BaseModel):
     id: uuid.UUID
     subject_type: str

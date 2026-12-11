@@ -17,3 +17,4 @@ Requests that enqueue work `poke()` the runner so a due job starts at once; othe
 
 - One container to deploy. Browser runs (Playwright Chromium) share its memory; concurrency is capped at 4 jobs per process.
 - If the host sleeps, timers fire late, never early or twice. Lab shops run within one active session, so this does not affect the demo. Real shops on a sleeping host are delayed and the delay is recorded (simulated time is real time there).
+- If the host sleeps during a **Lab** shop, the compressed clock keeps counting: one real minute asleep is 18 simulated hours. Knocks or replies that land after the watch window are reported as such; doors whose knock never finished are marked failed at watch end instead of holding the shop open. Run the Lab on a host that stays awake.

@@ -15,6 +15,7 @@ from ghosted_engine.clock import utcnow
 from ghosted_engine.domain import Claim, ClaimStatus, Door, ShopPlan, ShopState
 from ghosted_engine.persona import buyer_questions
 from ghosted_engine.shop.events import audit, emit
+from ghosted_engine.shop.inbound import recompute_run_replies
 from ghosted_engine.store import queue
 from ghosted_engine.store.models import (
     ChatTurn,
@@ -54,6 +55,7 @@ from ghosted_api.schemas import (
     MessageOut,
     PredictionIn,
     PredictionsIn,
+    ReplyKindIn,
     ShopOut,
     VerdictOut,
 )
@@ -550,6 +552,68 @@ async def messages(shop_id: uuid.UUID, session: SessionDep, user: MaybeUserDep) 
         )
         for m, door in rows
     ]
+
+
+@router.post("/{shop_id}/messages/{message_id}/kind")
+async def set_reply_kind(
+    shop_id: uuid.UUID,
+    message_id: uuid.UUID,
+    body: ReplyKindIn,
+    session: SessionDep,
+    user: MaybeUserDep,
+    engine: EngineDep,
+    runner: RunnerDep,
+) -> dict[str, str]:
+    """The founder knows their own team: a reply's type can be corrected by hand."""
+    async with session.begin():
+        shop = await shop_for(shop_id, session, user, lock=True)
+        m = (
+            await session.execute(
+                select(MessageRow)
+                .where(
+                    MessageRow.id == message_id,
+                    MessageRow.shop_id == shop.id,
+                    MessageRow.direction == "in",
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if m is None or m.door_run_id is None:
+            raise HTTPException(404, "No such reply.")
+        before = m.kind
+        m.kind = body.kind
+        m.classification = {**m.classification, "method": "founder", "founder_reason": body.reason}
+        run = (
+            await session.execute(
+                select(DoorRun).where(DoorRun.id == m.door_run_id).with_for_update()
+            )
+        ).scalar_one()
+        await recompute_run_replies(session, run)
+        emit(
+            session,
+            shop.id,
+            "reply.reclassified",
+            engine.clock_for(shop).now(),
+            door=run.door,
+            reply_kind=body.kind,
+            by="founder",
+        )
+        audit(
+            session,
+            actor=actor(user),
+            action="reply.classify",
+            subject_type="message",
+            subject_id=str(m.id),
+            shop_id=shop.id,
+            reason=body.reason or None,
+            before=before,
+            after=body.kind,
+        )
+        if shop.report is not None:
+            await _recompute(session, shop)
+    if runner:
+        runner.poke()
+    return {"kind": body.kind}
 
 
 @router.get("/{shop_id}/chat")
