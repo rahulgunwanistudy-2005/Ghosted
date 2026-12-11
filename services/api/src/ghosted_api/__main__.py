@@ -2,18 +2,14 @@
 
 from __future__ import annotations
 
-import os
-
 import uvicorn
+from ghosted_engine.config import get_settings
 
 
 def main() -> None:
+    s = get_settings()
     uvicorn.run(
-        "ghosted_api.app:create_app",
-        factory=True,
-        host=os.environ.get("HOST", "127.0.0.1"),
-        port=int(os.environ.get("PORT", "8000")),
-        proxy_headers=True,
+        "ghosted_api.app:create_app", factory=True, host=s.host, port=s.port, proxy_headers=True
     )
 
 

@@ -43,7 +43,18 @@ VENDOR_HOSTS = (
 )
 CAPTCHA_MARKERS = ("recaptcha", "hcaptcha", "turnstile", "g-recaptcha", "h-captcha", "cf-turnstile")
 PAYMENT_AUTOCOMPLETE = ("cc-number", "cc-csc", "cc-exp", "cc-name")
-PAYMENT_NAMES = ("cardnumber", "card-number", "card_number", "cvc", "cvv", "iban")
+PAYMENT_NAMES = (
+    "cardnumber",
+    "card-number",
+    "card_number",
+    "card number",
+    "credit card",
+    "credit-card",
+    "creditcard",
+    "cvc",
+    "cvv",
+    "iban",
+)
 
 
 def host_of(url: str) -> str:

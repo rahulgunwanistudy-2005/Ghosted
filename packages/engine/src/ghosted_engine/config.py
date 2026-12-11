@@ -16,8 +16,12 @@ class Settings(BaseSettings):
 
     env: Literal["development", "test", "production"] = "development"
     database_url: str = "postgresql+asyncpg://localhost/ghosted"
-    public_base_url: str = "http://localhost:8000"
+    public_base_url: str = "http://localhost:8010"
     web_base_url: str = "http://localhost:5173"
+    host: str = "127.0.0.1"
+    port: int = 8010
+    lab_host: str = "127.0.0.1"
+    lab_port: int = 8100
     secret_key: SecretStr = SecretStr("")
     mime_encryption_key: SecretStr = SecretStr("")
     inbound_hmac_secret: SecretStr = SecretStr("")
