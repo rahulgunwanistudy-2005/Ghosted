@@ -25,7 +25,12 @@ jobs:
       GHOSTED_DATABASE_URL: postgresql+asyncpg://ghosted:ghosted@localhost:5432/ghosted_test
       GHOSTED_ENV: test
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository; actions/checkout does not support it)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
@@ -49,7 +54,12 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository; actions/checkout does not support it)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - name: Web app present?
         id: present
         run: test -f apps/web/package.json && echo "yes=true" >> "$GITHUB_OUTPUT" || echo "yes=false" >> "$GITHUB_OUTPUT"
@@ -67,9 +77,12 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout (SHA-256 repository; actions/checkout does not support it)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
+          git checkout -q FETCH_HEAD
       - name: gitleaks
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
