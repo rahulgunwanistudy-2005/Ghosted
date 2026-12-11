@@ -38,14 +38,17 @@ async def run_check(
     except ValueError as exc:
         raise HTTPException(422, "That does not look like a domain.") from exc
     window = timedelta(hours=settings.public_check_cooldown_hours)
-    recent = (
-        await session.execute(
-            select(PublicCheckRow)
-            .where(PublicCheckRow.domain == domain, PublicCheckRow.created_at > utcnow() - window)
-            .order_by(PublicCheckRow.created_at.desc())
-            .limit(1)
-        )
-    ).scalar_one_or_none()
+    async with session.begin():
+        recent = (
+            await session.execute(
+                select(PublicCheckRow)
+                .where(
+                    PublicCheckRow.domain == domain, PublicCheckRow.created_at > utcnow() - window
+                )
+                .order_by(PublicCheckRow.created_at.desc())
+                .limit(1)
+            )
+        ).scalar_one_or_none()
     if recent is not None:
         return PublicCheckOut(
             id=recent.id,

@@ -151,3 +151,60 @@ async def test_trust_reports_free_chain_and_no_paid_calls(client: httpx.AsyncCli
     t = (await client.get("/api/trust")).json()
     assert t["paid_calls"] == 0
     assert all(not p["trains_on_inputs"] for p in t["chain"] if p["name"] == "ollama")
+
+
+async def _sign_in(client: httpx.AsyncClient, email: str) -> None:
+    link = (await client.post("/api/auth/magic", json={"email": email})).json()["dev_link"]
+    r = await client.get(f"/api/auth/callback?token={link.split('token=')[1]}")
+    client.cookies.set("ghosted_session", r.cookies["ghosted_session"])
+
+
+async def test_signed_in_domain_flow_needs_proof_and_notice(client: httpx.AsyncClient) -> None:
+    await _sign_in(client, "owner@acme.example")
+    d = (await client.post("/api/domains", json={"domain": "https://www.Acme.example/"})).json()
+    assert d["domain"] == "acme.example"
+    assert d["status"] == "pending"
+    assert d["txt_record"].endswith(d["verification_token"])
+    r = await client.post("/api/real/shops", json={"domain_id": d["id"]})
+    assert r.status_code == 409
+    assert "Verify" in r.json()["detail"]
+    assert [x["domain"] for x in (await client.get("/api/domains")).json()] == ["acme.example"]
+
+
+async def test_other_orgs_cannot_see_a_domain(client: httpx.AsyncClient) -> None:
+    await _sign_in(client, "a@one.example")
+    d = (await client.post("/api/domains", json={"domain": "one.example"})).json()
+    await _sign_in(client, "b@two.example")
+    r = await client.post(
+        f"/api/domains/{d['id']}/team-notice", json={"version": "1", "confirmed": True}
+    )
+    assert r.status_code == 404
+
+
+async def test_public_check_caches_per_domain(
+    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from datetime import UTC, datetime
+
+    from ghosted_engine.domain import PublicCheckResult
+    from ghosted_engine.publiccheck import PublicChecker
+
+    calls: list[str] = []
+
+    async def fake_run(self: PublicChecker, domain: str) -> PublicCheckResult:
+        calls.append(domain)
+        return PublicCheckResult(
+            domain=domain,
+            checked_at=datetime.now(UTC),
+            dns=[],
+            doors=[],
+            friction=[],
+            pages_fetched=[],
+            coverage_gaps=[],
+        )
+
+    monkeypatch.setattr(PublicChecker, "run", fake_run)
+    first = (await client.post("/api/public-check", json={"domain": "cache.example"})).json()
+    second = (await client.post("/api/public-check", json={"domain": "CACHE.example"})).json()
+    assert calls == ["cache.example"]
+    assert (first["cached"], second["cached"]) == (False, True)

@@ -51,17 +51,18 @@ async def current_user_optional(
     raw = request.cookies.get(SESSION_COOKIE)
     if not raw:
         return None
-    row = (
-        await session.execute(
-            select(User)
-            .join(AuthToken, AuthToken.user_id == User.id)
-            .where(
-                AuthToken.token_hash == hash_token(raw),
-                AuthToken.purpose == "session",
-                AuthToken.expires_at > utcnow(),
+    async with session.begin():
+        row = (
+            await session.execute(
+                select(User)
+                .join(AuthToken, AuthToken.user_id == User.id)
+                .where(
+                    AuthToken.token_hash == hash_token(raw),
+                    AuthToken.purpose == "session",
+                    AuthToken.expires_at > utcnow(),
+                )
             )
-        )
-    ).scalar_one_or_none()
+        ).scalar_one_or_none()
     return row
 
 
