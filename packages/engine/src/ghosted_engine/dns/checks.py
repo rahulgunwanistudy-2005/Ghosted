@@ -98,7 +98,8 @@ def evaluate_dmarc(records: list[str]) -> DnsFinding:
     if policy == "none":
         verdict, detail = "monitoring", "p=none: failures are reported but still delivered."
     elif policy in ("quarantine", "reject"):
-        verdict, detail = "enforced", f"p={policy}: failing mail is {policy}d."
+        verb = "rejected" if policy == "reject" else "sent to spam"
+        verdict, detail = "enforced", f"p={policy}: failing mail is {verb}."
     else:
         verdict, detail = "invalid", "DMARC record has no valid p= tag."
     return DnsFinding(record="DMARC", present=True, value=value, verdict=verdict, detail=detail)
@@ -113,6 +114,14 @@ def evaluate_mx(records: list[str]) -> DnsFinding:
             detail="No MX record. Email to this domain cannot be delivered.",
         )
     hosts = sorted(records)
+    if all(h.split()[-1] == "." for h in hosts):
+        return DnsFinding(
+            record="MX",
+            present=True,
+            value=", ".join(hosts),
+            verdict="null",
+            detail="Null MX (RFC 7505): this domain declares it accepts no email at all.",
+        )
     provider = _mx_provider(" ".join(hosts).lower())
     detail = f"Mail is handled by {provider}." if provider else "Mail servers found."
     return DnsFinding(
@@ -139,12 +148,35 @@ def _mx_provider(joined: str) -> str | None:
     return None
 
 
+def _dkim_key(records: list[str]) -> str | None:
+    """The p= value of a DKIM record, '' for a revoked key, None if there is no record."""
+    for r in records:
+        tags = {
+            k.strip().lower(): v.strip() for k, _, v in (t.partition("=") for t in r.split(";"))
+        }
+        if "p" in tags:
+            return tags["p"]
+    return None
+
+
 async def check_dkim(domain: str, lookup: TxtLookup) -> DnsFinding:
+    probe = await lookup(f"ghosted-probe-x7q._domainkey.{domain}", "TXT")
+    if _dkim_key(probe) is not None:
+        return DnsFinding(
+            record="DKIM",
+            present=False,
+            verdict="unknown",
+            detail="Every selector answers the same record (a wildcard), so common selectors "
+            "prove nothing. DKIM is confirmed only from the signatures on replies we receive.",
+        )
     found: list[str] = []
+    revoked: list[str] = []
     for selector in COMMON_DKIM_SELECTORS:
-        records = await lookup(f"{selector}._domainkey.{domain}", "TXT")
-        if any("p=" in r for r in records):
+        key = _dkim_key(await lookup(f"{selector}._domainkey.{domain}", "TXT"))
+        if key:
             found.append(selector)
+        elif key == "":
+            revoked.append(selector)
     if found:
         return DnsFinding(
             record="DKIM",
@@ -152,6 +184,14 @@ async def check_dkim(domain: str, lookup: TxtLookup) -> DnsFinding:
             value=", ".join(found),
             verdict="ok",
             detail=f"DKIM keys published for selector(s): {', '.join(found)}.",
+        )
+    if revoked:
+        return DnsFinding(
+            record="DKIM",
+            present=False,
+            value=", ".join(revoked),
+            verdict="revoked",
+            detail=f"Only revoked (empty) keys under: {', '.join(revoked)}.",
         )
     return DnsFinding(
         record="DKIM",
