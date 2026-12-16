@@ -64,6 +64,7 @@ from ghosted_engine.store.models import (
     LeakRow,
     MessageRow,
     PredictionRow,
+    RawMime,
     Shop,
     TeamNoticeAck,
     TruthClaim,
@@ -1206,6 +1207,22 @@ async def stop_for_guardrail(engine: Engine, payload: dict[str, Any], reason: st
             emit(session, shop.id, "shop.stopped", engine.clock_for(shop).now(), reason=reason)
 
 
+async def purge_raw_mime(engine: Engine, payload: dict[str, Any]) -> None:
+    """Deletes encrypted raw email past its retention date, then schedules tomorrow's run."""
+    now = utcnow()
+    async with engine.sm() as session, session.begin():
+        purged = (
+            await session.execute(
+                delete(RawMime).where(RawMime.expires_at < now).returning(RawMime.id)
+            )
+        ).all()
+        log.info("raw_mime.purged", rows=len(purged))
+        tomorrow = (now + timedelta(days=1)).date().isoformat()
+        await queue.enqueue(
+            session, "maintenance.purge_mime", f"purge_mime:{tomorrow}", {}, now + timedelta(days=1)
+        )
+
+
 async def reclassify_message(engine: Engine, payload: dict[str, Any]) -> None:
     await reclassify(engine, uuid.UUID(payload["message_id"]))
 
@@ -1221,6 +1238,7 @@ HANDLERS: dict[str, Handler] = {
     "outbox.closeouts": send_closeouts,
     "message.check_links": check_links,
     "message.reclassify": reclassify_message,
+    "maintenance.purge_mime": purge_raw_mime,
 }
 
 __all__ = ["HANDLERS", "InvalidTransition", "lab_sim_anchor"]

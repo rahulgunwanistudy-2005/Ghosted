@@ -59,6 +59,11 @@ class Runner:
             n = await outbox.recover_in_flight(session, utcnow(), OUTBOX_LEASE)
         if n:
             log.warning("outbox.recovered_uncertain", count=n)
+        async with self.engine.sm() as session, session.begin():
+            today = utcnow().date().isoformat()
+            await queue.enqueue(
+                session, "maintenance.purge_mime", f"purge_mime:{today}", {}, utcnow()
+            )
         log.info("runner.started", worker=self.worker_id, concurrency=self.concurrency)
         while not self.stopping.is_set():
             free = self.concurrency - len(self._tasks)

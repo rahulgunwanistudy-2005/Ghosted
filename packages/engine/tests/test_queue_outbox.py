@@ -93,3 +93,47 @@ async def test_outbox_sends_once_and_crashed_sends_become_uncertain(
         )
         assert await outbox.status_of(s, key) == "uncertain"
         assert not await outbox.mark_sending(s, key, NOW)
+
+
+async def test_raw_mime_past_retention_is_purged(clean: async_sessionmaker[AsyncSession]) -> None:
+    from ghosted_engine.shop.context import Engine
+    from ghosted_engine.shop.jobs import purge_raw_mime
+    from ghosted_engine.store.models import MessageRow, RawMime, Shop
+
+    async with clean() as s, s.begin():
+        shop = Shop(domain="purge.example", mode="lab")
+        s.add(shop)
+        await s.flush()
+        msgs = []
+        for i in range(2):
+            m = MessageRow(
+                shop_id=shop.id,
+                direction="in",
+                transport="lab",
+                message_id=f"<p{i}@x.example>",
+                from_addr="a@x.example",
+                to_addr="b@y.example",
+                subject=f"s{i}",
+                body_text="",
+                kind="human",
+                received_at_sim=NOW,
+                received_at_real=NOW,
+            )
+            s.add(m)
+            msgs.append(m)
+        await s.flush()
+        s.add(
+            RawMime(
+                message_id=msgs[0].id, ciphertext=b"x", expires_at=datetime(2020, 1, 1, tzinfo=UTC)
+            )
+        )
+        s.add(
+            RawMime(
+                message_id=msgs[1].id, ciphertext=b"y", expires_at=datetime(2099, 1, 1, tzinfo=UTC)
+            )
+        )
+    engine = Engine(settings=None, sm=clean, gateway=None)  # type: ignore[arg-type]
+    await purge_raw_mime(engine, {})
+    async with clean() as s:
+        left = (await s.execute(select(RawMime.ciphertext))).scalars().all()
+    assert left == [b"y"]
