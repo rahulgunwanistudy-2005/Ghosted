@@ -88,9 +88,9 @@
 			void approve();
 		}}
 	>
-		<fieldset class="m-0 border-0 p-0" disabled={locked}>
+		<fieldset class="m-0 min-w-0 border-0 p-0" disabled={locked}>
 			<legend class="ui text-lg font-semibold">Doors and your predictions</legend>
-			<div class="mt-4 overflow-x-auto">
+			<div class="relative mt-4 overflow-x-auto">
 				<table class="w-full min-w-[44rem] border-collapse text-left">
 					<thead class="ui text-sm text-muted">
 						<tr class="border-b border-ink">

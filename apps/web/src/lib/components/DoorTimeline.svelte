@@ -36,7 +36,7 @@
 	);
 </script>
 
-<figure class="m-0">
+<figure class="m-0 min-w-0">
 	<div class="ui mb-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted" aria-hidden="true">
 		<span class="inline-flex items-center gap-1.5">
 			<svg width="12" height="12" viewBox="-6 -6 12 12"><ReplyGlyph kind="knock" r={4.5} /></svg>
@@ -54,7 +54,7 @@
 		</span>
 	</div>
 
-	<div bind:clientWidth={width} class="relative">
+	<div bind:clientWidth={width} class="relative w-full min-w-0 overflow-hidden">
 		<svg
 			{width}
 			{height}
@@ -203,7 +203,8 @@
 		</svg>
 	</div>
 
-	<table class="sr-only">
+	<div class="sr-only">
+	<table>
 		<caption>Door timeline</caption>
 		<thead><tr><th>Door</th><th>Outcome</th><th>First reply</th></tr></thead>
 		<tbody>
@@ -218,6 +219,7 @@
 			{/each}
 		</tbody>
 	</table>
+	</div>
 
 	{#if caption}
 		<figcaption class="hint mt-3">{caption}</figcaption>

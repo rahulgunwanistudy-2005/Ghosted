@@ -46,7 +46,7 @@
 			<p class="ui m-0 text-sm text-muted">
 				{#if shop.mode === 'lab'}Lab shop, fictional company, clock compressed {Math.round(shop.compression)}×.
 				{:else}Real shop on a verified domain.{/if}
-				<span class="font-medium text-ink">{SHOP_STATE_LABEL[shop.state] ?? shop.state}</span>
+				<span class="font-medium text-ink">{store.preparing ? "Reading the site" : (SHOP_STATE_LABEL[shop.state] ?? shop.state)}</span>
 				{#if store.connection === 'offline'}<span class="text-warn"> Offline: updates paused.</span>{/if}
 			</p>
 		</div>

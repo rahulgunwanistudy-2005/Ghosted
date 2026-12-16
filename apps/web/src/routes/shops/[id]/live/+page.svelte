@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { ShopEvent } from '#lib/api/types.ts';
+	import { api } from '#lib/api/client.ts';
+	import type { ShopEvent, Verdict } from '#lib/api/types.ts';
 	import DoorTimeline from '#lib/components/DoorTimeline.svelte';
 	import Notice from '#lib/components/Notice.svelte';
 	import { DOOR_LABEL, DOOR_STATE_LABEL, REPLY_LABEL } from '#lib/doors.ts';
@@ -9,7 +10,21 @@
 
 	const store = useShop();
 	const shop = $derived(store.shop!);
-	const lanes = $derived(lanesFrom(shop.doors, store.messages, (d) => `/shops/${shop.id}/doors/${d}`));
+	let verdicts = $state<Verdict[]>([]);
+	$effect(() => {
+		if (shop.state === 'reported' || shop.state === 'closed') {
+			api.verdicts(shop.id).then((v) => (verdicts = v)).catch(() => (verdicts = []));
+		}
+	});
+	const chatTally = $derived.by(() => {
+		const chat = verdicts.filter((v) => v.subject_type === 'chat_answer');
+		return chat.length
+			? { answers: chat.length, contradicted: chat.filter((v) => v.effective_verdict === 'contradicted').length }
+			: null;
+	});
+	const lanes = $derived(
+		lanesFrom(shop.doors, store.messages, (d) => `/shops/${shop.id}/doors/${d}`, chatTally)
+	);
 	const nowMinutes = $derived.by(() => {
 		const now = store.simNow;
 		if (now === null || !shop.knocked_at_sim) return null;
@@ -62,16 +77,16 @@
 		</div>
 
 		<div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-			<section>
+			<section class="min-w-0">
 				<h3 class="ui m-0 text-lg font-semibold">Doors</h3>
 				<ul class="m-0 mt-3 list-none divide-y divide-rule border-y border-rule p-0">
 					{#each shop.doors as d (d.id)}
-						<li class="grid grid-cols-[9rem_1fr_auto] items-baseline gap-4 py-3">
+						<li class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto]">
 							<a class="ui text-sm font-medium" href="/shops/{shop.id}/doors/{d.door}">{DOOR_LABEL[d.door]}</a>
 							<span class="text-[0.95rem]" class:text-ghost={d.state === 'ghosted'} class:text-warn={d.state === 'blocked' || d.state === 'failed'}>
 								{DOOR_STATE_LABEL[d.state] ?? d.state}{#if d.blocked_reason}: {d.blocked_reason}{/if}{#if d.error && d.state === 'failed'}: {d.error}{/if}
 							</span>
-							<span class="data text-xs text-muted">{d.window.replace('_', ' ')}</span>
+							<span class="data hidden text-xs text-muted sm:inline">{d.window.replace('_', ' ')}</span>
 						</li>
 					{/each}
 				</ul>
@@ -79,7 +94,7 @@
 					<a class="btn mt-6" href="/shops/{shop.id}/report">Read the report</a>
 				{/if}
 			</section>
-			<section aria-live="polite">
+			<section class="min-w-0" aria-live="polite">
 				<h3 class="ui m-0 text-lg font-semibold">What happened</h3>
 				{#if feed.length === 0}
 					<p class="mt-3 text-muted">Events appear here as they happen.</p>
@@ -88,7 +103,7 @@
 						{#each feed as e (e.id)}
 							<li class="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-rule py-2 text-[0.95rem]">
 								<span class="data text-xs leading-6 text-muted">{simTime(e.at_sim)}</span>
-								<span class:text-ghost={e.kind === 'door.ghosted'}>{describe(e)}</span>
+								<span class="[overflow-wrap:anywhere]" class:text-ghost={e.kind === "door.ghosted"}>{describe(e)}</span>
 							</li>
 						{/each}
 					</ol>

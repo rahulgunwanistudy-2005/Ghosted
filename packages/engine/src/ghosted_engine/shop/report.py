@@ -21,7 +21,7 @@ from ghosted_engine.domain import (
     ReplyKind,
 )
 from ghosted_engine.score.facts import DoorObservation
-from ghosted_engine.score.revenue import DecayModel
+from ghosted_engine.score.revenue import DecayModel, _fmt_minutes
 from ghosted_engine.score.score import FORMULA, ghosting_score, score_door
 from ghosted_engine.store.models import ChatTurn, DoorRun, MessageRow, PredictionRow, VerdictRow
 
@@ -146,7 +146,9 @@ def prediction_checks(
         )
         actual = outcome_label(o)
         if p.expected_reply_minutes is not None and actual_minutes is None:
-            note = f"You expected a reply in {p.expected_reply_minutes:.0f} min. None came."
+            note = (
+                f"You expected a reply within {_fmt_minutes(p.expected_reply_minutes)}. None came."
+            )
         elif p.expected_reply_minutes is not None and actual_minutes is not None:
             ratio = actual_minutes / max(p.expected_reply_minutes, 1)
             note = (

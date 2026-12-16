@@ -16,6 +16,7 @@ from ghosted_engine.adjudicate.numeric import numeric_check
 from ghosted_engine.adjudicate.retrieve import retrieve
 from ghosted_engine.domain import Adjudication, Claim, ClaimVerdict, Evidence
 from ghosted_engine.errors import LLMNeedsReview, LLMUnavailable
+from ghosted_engine.injection import neutralise
 from ghosted_engine.llm.gateway import LLMGateway, LLMRequest, wrap_untrusted
 
 FAILURE_NOTES: dict[tuple[ClaimVerdict, str], str] = {
@@ -121,7 +122,14 @@ class Adjudicator:
     ) -> list[Adjudication]:
         decided: dict[str, Adjudication] = {}
         pending: list[tuple[QA, list[Claim]]] = []
-        for qa in items:
+        flagged: dict[str, list[str]] = {}
+        cleaned: list[QA] = []
+        for raw in items:
+            text, removed = neutralise(raw.answer)
+            if removed:
+                flagged[raw.key] = removed
+            cleaned.append(QA(key=raw.key, question=raw.question, answer=text))
+        for qa in cleaned:
             if not qa.answer.strip():
                 decided[qa.key] = _make(
                     qa, ClaimVerdict.NOT_COVERED, "retrieval", "No answer was given.", []
@@ -165,7 +173,19 @@ class Adjudicator:
             batch = pending[start : start + self.batch_size]
             for adj in await self._judge(batch, shop_id, run_kind):
                 decided[adj.question_key] = adj
-        return [decided[qa.key] for qa in items]
+        out: list[Adjudication] = []
+        for raw in items:
+            adj = decided[raw.key]
+            if raw.key in flagged:
+                adj = adj.model_copy(
+                    update={
+                        "answer": raw.answer,
+                        "rationale": adj.rationale
+                        + f" The answer also contained {len(flagged[raw.key])} sentence(s) addressed to an AI; they were ignored.",
+                    }
+                )
+            out.append(adj)
+        return out
 
     async def _judge(
         self, batch: list[tuple[QA, list[Claim]]], shop_id: str | None, run_kind: str

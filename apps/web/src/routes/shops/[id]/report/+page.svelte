@@ -67,7 +67,7 @@
 		{#if report.predictions.length === 0}
 			<p class="mt-3 text-muted">No predictions were made for this shop.</p>
 		{:else}
-			<div class="mt-6 overflow-x-auto">
+			<div class="relative mt-6 overflow-x-auto">
 				<table class="w-full min-w-[40rem] border-collapse text-left">
 					<thead class="ui text-sm text-muted"><tr class="border-b border-ink"><th class="py-2 font-medium">Door</th><th class="py-2 font-medium">You expected</th><th class="py-2 font-medium">What happened</th><th class="py-2 font-medium">Gap</th></tr></thead>
 					<tbody class="divide-y divide-rule">

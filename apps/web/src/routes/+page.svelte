@@ -51,7 +51,7 @@
 </svelte:head>
 
 <section class="grid gap-x-16 gap-y-12 pt-14 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-20">
-	<div>
+	<div class="min-w-0">
 		<h1 class="m-0 text-[2.6rem] leading-[1.05] sm:text-5xl">
 			Two-thirds of companies never answer their own demo form.
 		</h1>
@@ -94,7 +94,7 @@
 		</p>
 	</div>
 
-	<div class="lg:pt-3">
+	<div class="min-w-0 lg:pt-3">
 		<DoorTimeline
 			{lanes}
 			caption="A recorded Lab run against Northwind Signals, a fictional company. Ghosting Score {recorded.ghosting_score}; {money(

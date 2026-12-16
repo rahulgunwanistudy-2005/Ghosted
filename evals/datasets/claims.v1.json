@@ -1,0 +1,74 @@
+[
+ {
+  "id": "c1",
+  "text": "Starter plan costs €29 per seat per month.",
+  "quote": "Starter: €29 per seat per month.",
+  "topic": "pricing"
+ },
+ {
+  "id": "c2",
+  "text": "Growth plan costs €49 per seat per month.",
+  "quote": "Growth: €49 per seat per month.",
+  "topic": "pricing"
+ },
+ {
+  "id": "c3",
+  "text": "Starter includes up to 10 seats.",
+  "quote": "Starter includes up to 10 seats.",
+  "topic": "plans"
+ },
+ {
+  "id": "c4",
+  "text": "Growth includes up to 100 seats.",
+  "quote": "Growth includes up to 100 seats.",
+  "topic": "plans"
+ },
+ {
+  "id": "c5",
+  "text": "Our SOC 2 Type II audit is in progress; we expect the report in Q2 2027.",
+  "quote": "Our SOC 2 Type II audit is in progress; we expect the report in Q2 2027.",
+  "topic": "security"
+ },
+ {
+  "id": "c6",
+  "text": "Northwind integrates with Salesforce and HubSpot.",
+  "quote": "Native integrations: Salesforce, HubSpot.",
+  "topic": "integrations"
+ },
+ {
+  "id": "c7",
+  "text": "Annual plans can be refunded within 30 days of purchase.",
+  "quote": "Annual plans are refundable within 30 days of purchase.",
+  "topic": "refunds"
+ },
+ {
+  "id": "c8",
+  "text": "All customer data is stored in Frankfurt, Germany (AWS eu-central-1).",
+  "quote": "All customer data is stored in Frankfurt, Germany (AWS eu-central-1).",
+  "topic": "data_location"
+ },
+ {
+  "id": "c9",
+  "text": "Every plan starts with a 14-day free trial and no credit card is needed.",
+  "quote": "Every plan starts with a 14-day free trial and no credit card is needed.",
+  "topic": "trial"
+ },
+ {
+  "id": "c10",
+  "text": "You can pay monthly with no minimum term, or annually.",
+  "quote": "Pay monthly with no minimum term, or annually.",
+  "topic": "contract"
+ },
+ {
+  "id": "c11",
+  "text": "Support is available Monday to Friday, 9:00 to 18:00 CET.",
+  "quote": "Support hours: Monday to Friday, 9:00 to 18:00 CET.",
+  "topic": "support"
+ },
+ {
+  "id": "c12",
+  "text": "SSO (SAML) is available on the Growth plan.",
+  "quote": "SAML single sign-on is included on Growth.",
+  "topic": "integrations"
+ }
+]

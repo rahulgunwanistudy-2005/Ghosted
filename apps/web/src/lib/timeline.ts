@@ -28,7 +28,7 @@ export function scale(minutes: number, windowMin = WINDOW_MIN): number {
 }
 
 export const TICKS: { at: number; label: string }[] = [
-	{ at: 0, label: 'knock' },
+	{ at: 0, label: '0' },
 	{ at: 5, label: '5 min' },
 	{ at: 60, label: '1 h' },
 	{ at: 240, label: '4 h' },

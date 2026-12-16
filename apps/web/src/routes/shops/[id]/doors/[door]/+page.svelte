@@ -78,7 +78,7 @@
 				<ol class="mt-2 pl-5 text-[0.95rem]">{#each r.steps as s, i (i)}<li>{s}</li>{/each}</ol>
 			{/if}
 			{#if r.has_screenshot}
-				<h4 class="ui mt-6 text-sm font-semibold">The form as submitted</h4>
+				<h4 class="ui mt-6 text-sm font-semibold">{door === "chat_widget" ? "What the buyer saw" : "The form as submitted"}</h4>
 				<img class="mt-2 max-w-full border border-rule" loading="lazy" src={api.screenshotUrl(shop.id, r.id)} alt="Screenshot of the {DOOR_LABEL[door]} just before submitting" />
 			{/if}
 		</section>

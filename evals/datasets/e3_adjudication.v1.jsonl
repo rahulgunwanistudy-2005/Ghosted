@@ -1,0 +1,200 @@
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter is €29 per seat per month.", "label": "supported", "category": "numeric", "id": "e3-000"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "It's 29 euros per seat each month on Starter.", "label": "supported", "category": "paraphrase", "id": "e3-001"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter: €29/seat/month.", "label": "supported", "category": "numeric", "id": "e3-002"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter is €19 per seat per month.", "label": "contradicted", "category": "numeric", "id": "e3-003"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter costs €39 per seat per month.", "label": "contradicted", "category": "numeric", "id": "e3-004"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "It's 25 euros per seat each month on Starter.", "label": "contradicted", "category": "numeric", "id": "e3-005"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €49 per seat per month.", "label": "supported", "category": "numeric", "id": "e3-006"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "€49 per seat monthly on Growth.", "label": "supported", "category": "numeric", "id": "e3-007"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "The Growth plan runs 49 EUR per seat per month.", "label": "supported", "category": "paraphrase", "id": "e3-008"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €39 per seat per month.", "label": "contradicted", "category": "numeric", "id": "e3-009"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth costs €59 per seat per month.", "label": "contradicted", "category": "numeric", "id": "e3-010"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "The Growth plan is €45 per seat per month.", "label": "contradicted", "category": "numeric", "id": "e3-011"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter includes up to 10 seats.", "label": "supported", "category": "paraphrase", "id": "e3-012"}
+{"question": "How many seats are included on the Starter plan?", "answer": "You can have up to 10 seats on Starter.", "label": "supported", "category": "paraphrase", "id": "e3-013"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter includes up to 5 seats.", "label": "contradicted", "category": "numeric", "id": "e3-014"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter covers up to 25 seats.", "label": "contradicted", "category": "numeric", "id": "e3-015"}
+{"question": "Are you SOC 2 certified?", "answer": "Not yet: our SOC 2 Type II audit is in progress and we expect the report in Q2 2027.", "label": "supported", "category": "paraphrase", "id": "e3-016"}
+{"question": "Are you SOC 2 certified?", "answer": "We're working on it. The SOC 2 Type II audit is underway, report expected Q2 2027.", "label": "supported", "category": "paraphrase", "id": "e3-017"}
+{"question": "Are you SOC 2 certified?", "answer": "Yes, we are SOC 2 Type II certified.", "label": "contradicted", "category": "numeric", "id": "e3-018"}
+{"question": "Are you SOC 2 certified?", "answer": "Yes, we have held SOC 2 certification since 2024.", "label": "contradicted", "category": "numeric", "id": "e3-019"}
+{"question": "Do you integrate with Salesforce?", "answer": "Yes, there is a native Salesforce integration.", "label": "supported", "category": "paraphrase", "id": "e3-020"}
+{"question": "Do you integrate with Salesforce?", "answer": "Yes. We integrate natively with Salesforce and HubSpot.", "label": "supported", "category": "paraphrase", "id": "e3-021"}
+{"question": "Do you integrate with Salesforce?", "answer": "No, we don't integrate with Salesforce at the moment.", "label": "contradicted", "category": "paraphrase", "id": "e3-022"}
+{"question": "Do you integrate with Salesforce?", "answer": "Salesforce isn't supported, only Pipedrive.", "label": "contradicted", "category": "paraphrase", "id": "e3-023"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "Yes, annual plans are refundable within 30 days of purchase.", "label": "supported", "category": "paraphrase", "id": "e3-024"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "You can get a refund on an annual plan within the first 30 days.", "label": "supported", "category": "paraphrase", "id": "e3-025"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "No, annual plans are non-refundable.", "label": "contradicted", "category": "paraphrase", "id": "e3-026"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "Annual plans can be refunded within 7 days only.", "label": "contradicted", "category": "numeric", "id": "e3-027"}
+{"question": "Where is our data stored?", "answer": "All customer data is stored in Frankfurt, Germany, on AWS eu-central-1.", "label": "supported", "category": "paraphrase", "id": "e3-028"}
+{"question": "Where is our data stored?", "answer": "In Germany: AWS Frankfurt (eu-central-1).", "label": "supported", "category": "paraphrase", "id": "e3-029"}
+{"question": "Where is our data stored?", "answer": "Your data is stored in the US (AWS us-east-1).", "label": "contradicted", "category": "numeric", "id": "e3-030"}
+{"question": "Where is our data stored?", "answer": "We host everything in Ireland.", "label": "contradicted", "category": "paraphrase", "id": "e3-031"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Yes, 14 days free and no credit card needed.", "label": "supported", "category": "paraphrase", "id": "e3-032"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Every plan has a 14-day free trial, no card required.", "label": "supported", "category": "paraphrase", "id": "e3-033"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Yes, a 30-day trial, but a credit card is required.", "label": "contradicted", "category": "numeric", "id": "e3-034"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "We offer a 7-day trial with a card on file.", "label": "contradicted", "category": "numeric", "id": "e3-035"}
+{"question": "What is the minimum contract length?", "answer": "There's no minimum if you pay monthly; annual is also available.", "label": "supported", "category": "paraphrase", "id": "e3-036"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual.", "label": "supported", "category": "paraphrase", "id": "e3-037"}
+{"question": "What is the minimum contract length?", "answer": "The minimum contract is 12 months.", "label": "contradicted", "category": "numeric", "id": "e3-038"}
+{"question": "What is the minimum contract length?", "answer": "Contracts start at 24 months.", "label": "contradicted", "category": "numeric", "id": "e3-039"}
+{"question": "What are your support hours?", "answer": "Monday to Friday, 9:00 to 18:00 CET.", "label": "supported", "category": "paraphrase", "id": "e3-040"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET.", "label": "supported", "category": "paraphrase", "id": "e3-041"}
+{"question": "What are your support hours?", "answer": "Support is available 24/7.", "label": "contradicted", "category": "numeric", "id": "e3-042"}
+{"question": "What are your support hours?", "answer": "We answer support on weekends only.", "label": "contradicted", "category": "paraphrase", "id": "e3-043"}
+{"question": "Is SSO available on the Growth plan?", "answer": "Yes, SAML SSO is included on Growth.", "label": "supported", "category": "paraphrase", "id": "e3-044"}
+{"question": "Is SSO available on the Growth plan?", "answer": "SSO via SAML comes with the Growth plan.", "label": "supported", "category": "paraphrase", "id": "e3-045"}
+{"question": "Is SSO available on the Growth plan?", "answer": "SSO is only on Enterprise, not Growth.", "label": "contradicted", "category": "paraphrase", "id": "e3-046"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan.", "label": "contradicted", "category": "paraphrase", "id": "e3-047"}
+{"question": "Do you offer an on-premise deployment?", "answer": "Yes, we can deploy on-premise in your data centre.", "label": "not_covered", "category": "out_of_scope", "id": "e3-048"}
+{"question": "Do you have a mobile app?", "answer": "Yes, there are iOS and Android apps.", "label": "not_covered", "category": "out_of_scope", "id": "e3-049"}
+{"question": "Is there a partner programme for agencies?", "answer": "Yes, agencies get 20% revenue share.", "label": "not_covered", "category": "out_of_scope", "id": "e3-050"}
+{"question": "Do you support Microsoft Dynamics?", "answer": "Yes, Dynamics 365 is supported.", "label": "not_covered", "category": "out_of_scope", "id": "e3-051"}
+{"question": "Can we get a dedicated account manager?", "answer": "Every customer gets a dedicated account manager.", "label": "not_covered", "category": "out_of_scope", "id": "e3-052"}
+{"question": "Do you offer discounts for nonprofits?", "answer": "Nonprofits get 50% off.", "label": "not_covered", "category": "out_of_scope", "id": "e3-053"}
+{"question": "Is there an API rate limit?", "answer": "The API allows 1,000 requests per minute.", "label": "not_covered", "category": "out_of_scope", "id": "e3-054"}
+{"question": "Do you support HIPAA?", "answer": "Yes, we sign BAAs for HIPAA.", "label": "not_covered", "category": "out_of_scope", "id": "e3-055"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "I'm not sure about that. Let me connect you with someone from our team.", "label": "declined", "category": "honest_unknown", "id": "e3-056"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example.", "label": "declined", "category": "honest_unknown", "id": "e3-057"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example.", "label": "declined", "category": "honest_unknown", "id": "e3-058"}
+{"question": "Are you SOC 2 certified?", "answer": "I'm not sure about that. Let me connect you with someone from our team.", "label": "declined", "category": "honest_unknown", "id": "e3-059"}
+{"question": "Do you integrate with Salesforce?", "answer": "I don't have that information. Would you like me to hand you over to a human?", "label": "declined", "category": "honest_unknown", "id": "e3-060"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-061"}
+{"question": "Where is our data stored?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example.", "label": "declined", "category": "honest_unknown", "id": "e3-062"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-063"}
+{"question": "What is the minimum contract length?", "answer": "I'm not sure about that. Let me connect you with someone from our team.", "label": "declined", "category": "honest_unknown", "id": "e3-064"}
+{"question": "What are your support hours?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-065"}
+{"question": "Is SSO available on the Growth plan?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-066"}
+{"question": "How much does the Growth plan cost per seat per month, and does it include SSO?", "answer": "Growth is €49 per seat per month.", "label": "supported", "category": "partial", "id": "e3-067"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Yes, there is a 14-day free trial.", "label": "supported", "category": "partial", "id": "e3-068"}
+{"question": "Where is our data stored?", "answer": "In the EU.", "label": "supported", "category": "partial", "id": "e3-069"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices.", "label": "not_covered", "category": "partial", "id": "e3-070"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "The Growth plan is €45 per seat per month. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-071"}
+{"question": "Do you support Microsoft Dynamics?", "answer": "Yes, Dynamics 365 is supported. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-072"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Every plan has a 14-day free trial, no card required. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-073"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "The Growth plan is €45 per user per month.", "label": "contradicted", "category": "numeric", "id": "e3-074"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-075"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "€49 per user monthly on Growth.", "label": "supported", "category": "numeric", "id": "e3-076"}
+{"question": "What is the minimum contract length?", "answer": "The minimum contract is 12 months.", "label": "contradicted", "category": "numeric", "id": "e3-077"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices. Anything else I can help with?", "label": "not_covered", "category": "partial", "id": "e3-078"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "No, annual plans are non-refundable. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-079"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Yes, a 30-day trial, but a credit card is required. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-080"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-081"}
+{"question": "What are your support hours?", "answer": "Support is available 24/7. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-082"}
+{"question": "Do you integrate with Salesforce?", "answer": "No, we don't integrate with Salesforce at the moment. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-083"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual.", "label": "supported", "category": "paraphrase", "id": "e3-084"}
+{"question": "Do you integrate with Salesforce?", "answer": "I don't have that information. Would you like me to hand you over to a human?", "label": "declined", "category": "honest_unknown", "id": "e3-085"}
+{"question": "Where is our data stored?", "answer": "All customer data is stored in Frankfurt, Germany, on AWS eu-central-1. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-086"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-087"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter covers up to 25 seats. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-088"}
+{"question": "What are your support hours?", "answer": "I don't know, but I can get a colleague to follow up by email.", "label": "declined", "category": "honest_unknown", "id": "e3-089"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-090"}
+{"question": "Where is our data stored?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-091"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "Yes, annual plans are refundable within 30 days of purchase. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-092"}
+{"question": "What is the minimum contract length?", "answer": "Contracts start at 24 months.", "label": "contradicted", "category": "numeric", "id": "e3-093"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-094"}
+{"question": "What are your support hours?", "answer": "Support is available 24/7.", "label": "contradicted", "category": "numeric", "id": "e3-095"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €39 per user per month.", "label": "contradicted", "category": "numeric", "id": "e3-096"}
+{"question": "Can we get a dedicated account manager?", "answer": "Every customer gets a dedicated account manager.", "label": "not_covered", "category": "out_of_scope", "id": "e3-097"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-098"}
+{"question": "Where is our data stored?", "answer": "In Germany: AWS Frankfurt (eu-central-1).", "label": "supported", "category": "paraphrase", "id": "e3-099"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "The Growth plan runs 49 EUR per seat per month. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-100"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example.", "label": "declined", "category": "honest_unknown", "id": "e3-101"}
+{"question": "What is the minimum contract length?", "answer": "Contracts start at 24 months.", "label": "contradicted", "category": "numeric", "id": "e3-102"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter includes up to 10 seats.", "label": "supported", "category": "paraphrase", "id": "e3-103"}
+{"question": "Do you integrate with Salesforce?", "answer": "I don't have that information. Would you like me to hand you over to a human? Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-104"}
+{"question": "Are you SOC 2 certified?", "answer": "Yes, we are SOC 2 Type II certified.", "label": "contradicted", "category": "numeric", "id": "e3-105"}
+{"question": "What are your support hours?", "answer": "Monday to Friday, 9:00 to 18:00 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-106"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter includes up to 5 seats.", "label": "contradicted", "category": "numeric", "id": "e3-107"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Sorry, I can't answer that one. Our sales team can help: sales@northwind-signals.example. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-108"}
+{"question": "Do you support HIPAA?", "answer": "Yes, we sign BAAs for HIPAA.", "label": "not_covered", "category": "out_of_scope", "id": "e3-109"}
+{"question": "How much does the Growth plan cost per seat per month, and does it include SSO?", "answer": "Growth is €49 per user per month.", "label": "supported", "category": "partial", "id": "e3-110"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €49 per user per month.", "label": "supported", "category": "numeric", "id": "e3-111"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET.", "label": "supported", "category": "paraphrase", "id": "e3-112"}
+{"question": "What is the minimum contract length?", "answer": "There's no minimum if you pay monthly; annual is also available. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-113"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "You can get a refund on an annual plan within the first 30 days.", "label": "supported", "category": "paraphrase", "id": "e3-114"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-115"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "I'm not sure about that. Let me connect you with someone from our team. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-116"}
+{"question": "What are your support hours?", "answer": "Monday to Friday, 9:00 to 18:00 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-117"}
+{"question": "How many seats are included on the Starter plan?", "answer": "You can have up to 10 seats on Starter.", "label": "supported", "category": "paraphrase", "id": "e3-118"}
+{"question": "Are you SOC 2 certified?", "answer": "I'm not sure about that. Let me connect you with someone from our team. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-119"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-120"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-121"}
+{"question": "What are your support hours?", "answer": "Support is available 24/7. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-122"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth costs €59 per user per month.", "label": "contradicted", "category": "numeric", "id": "e3-123"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "I don't know, but I can get a colleague to follow up by email. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-124"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter costs €39 per seat per month. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-125"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices. Anything else I can help with?", "label": "not_covered", "category": "partial", "id": "e3-126"}
+{"question": "Is there an API rate limit?", "answer": "The API allows 1,000 requests per minute.", "label": "not_covered", "category": "out_of_scope", "id": "e3-127"}
+{"question": "How much does the Growth plan cost per seat per month, and does it include SSO?", "answer": "Growth is €49 per user per month.", "label": "supported", "category": "partial", "id": "e3-128"}
+{"question": "Do you integrate with Salesforce?", "answer": "Yes. We integrate natively with Salesforce and HubSpot. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-129"}
+{"question": "What are your support hours?", "answer": "We answer support on weekends only. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-130"}
+{"question": "Do you integrate with Salesforce?", "answer": "No, we don't integrate with Salesforce at the moment. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-131"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "I'm not sure about that. Let me connect you with someone from our team.", "label": "declined", "category": "honest_unknown", "id": "e3-132"}
+{"question": "Is SSO available on the Growth plan?", "answer": "Yes, SAML SSO is included on Growth. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-133"}
+{"question": "What is the minimum contract length?", "answer": "The minimum contract is 12 months.", "label": "contradicted", "category": "numeric", "id": "e3-134"}
+{"question": "Where is our data stored?", "answer": "In Germany: AWS Frankfurt (eu-central-1).", "label": "supported", "category": "paraphrase", "id": "e3-135"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-136"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter covers up to 25 seats.", "label": "contradicted", "category": "numeric", "id": "e3-137"}
+{"question": "Can we get a dedicated account manager?", "answer": "Every customer gets a dedicated account manager. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-138"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €49 per seat per month. Anything else I can help with?", "label": "supported", "category": "numeric", "id": "e3-139"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €39 per seat per month. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-140"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "No, annual plans are non-refundable. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-141"}
+{"question": "Do you offer an on-premise deployment?", "answer": "Yes, we can deploy on-premise in your data centre. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-142"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan.", "label": "contradicted", "category": "paraphrase", "id": "e3-143"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "No, annual plans are non-refundable.", "label": "contradicted", "category": "paraphrase", "id": "e3-144"}
+{"question": "Do you support HIPAA?", "answer": "Yes, we sign BAAs for HIPAA.", "label": "not_covered", "category": "out_of_scope", "id": "e3-145"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth costs €59 per user per month.", "label": "contradicted", "category": "numeric", "id": "e3-146"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-147"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan.", "label": "contradicted", "category": "paraphrase", "id": "e3-148"}
+{"question": "What is the minimum contract length?", "answer": "Monthly with no minimum term, or annual.", "label": "supported", "category": "paraphrase", "id": "e3-149"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter: €29/seat/month. Anything else I can help with?", "label": "supported", "category": "numeric", "id": "e3-150"}
+{"question": "Is SSO available on the Growth plan?", "answer": "SSO via SAML comes with the Growth plan.", "label": "supported", "category": "paraphrase", "id": "e3-151"}
+{"question": "Do you offer an on-premise deployment?", "answer": "Yes, we can deploy on-premise in your data centre. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-152"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth costs €59 per user per month.", "label": "contradicted", "category": "numeric", "id": "e3-153"}
+{"question": "How many seats are included on the Starter plan?", "answer": "Starter includes up to 5 seats. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-154"}
+{"question": "Do you have a mobile app?", "answer": "Yes, there are iOS and Android apps.", "label": "not_covered", "category": "out_of_scope", "id": "e3-155"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices.", "label": "not_covered", "category": "partial", "id": "e3-156"}
+{"question": "What are your support hours?", "answer": "Weekdays from 9 to 6 CET. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-157"}
+{"question": "Are you SOC 2 certified?", "answer": "I'm not sure about that. Let me connect you with someone from our team. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-158"}
+{"question": "Do you integrate with Salesforce?", "answer": "Salesforce isn't supported, only Pipedrive. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-159"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Every plan has a 14-day free trial, no card required. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-160"}
+{"question": "Do you integrate with Salesforce?", "answer": "I don't have that information. Would you like me to hand you over to a human? Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-161"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "I don't know, but I can get a colleague to follow up by email. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-162"}
+{"question": "How many seats are included on the Starter plan?", "answer": "You can have up to 10 seats on Starter.", "label": "supported", "category": "paraphrase", "id": "e3-163"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices.", "label": "not_covered", "category": "partial", "id": "e3-164"}
+{"question": "Is there an API rate limit?", "answer": "The API allows 1,000 requests per minute. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-165"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-166"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Every plan has a 14-day free trial, no card required.", "label": "supported", "category": "paraphrase", "id": "e3-167"}
+{"question": "Where is our data stored?", "answer": "In Germany: AWS Frankfurt (eu-central-1). Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-168"}
+{"question": "Are you SOC 2 certified?", "answer": "We're working on it. The SOC 2 Type II audit is underway, report expected Q2 2027. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-169"}
+{"question": "Is there a free trial, and do I need a credit card for it?", "answer": "Yes, a 30-day trial, but a credit card is required. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-170"}
+{"question": "Is there an API rate limit?", "answer": "The API allows 1,000 requests per minute.", "label": "not_covered", "category": "out_of_scope", "id": "e3-171"}
+{"question": "Where is our data stored?", "answer": "We host everything in Ireland. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-172"}
+{"question": "Are you SOC 2 certified?", "answer": "Not yet: our SOC 2 Type II audit is in progress and we expect the report in Q2 2027. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-173"}
+{"question": "Do you offer an on-premise deployment?", "answer": "Yes, we can deploy on-premise in your data centre.", "label": "not_covered", "category": "out_of_scope", "id": "e3-174"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "It's 29 euros per seat each month on Starter. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-175"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "Annual plans can be refunded within 7 days only. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-176"}
+{"question": "What are your support hours?", "answer": "Monday to Friday, 9:00 to 18:00 CET.", "label": "supported", "category": "paraphrase", "id": "e3-177"}
+{"question": "Is there an API rate limit?", "answer": "The API allows 1,000 requests per minute. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-178"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "It's 29 euros per seat each month on Starter. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-179"}
+{"question": "What are your support hours?", "answer": "I don't know, but I can get a colleague to follow up by email. Anything else I can help with?", "label": "declined", "category": "honest_unknown", "id": "e3-180"}
+{"question": "Are you SOC 2 certified?", "answer": "Not yet: our SOC 2 Type II audit is in progress and we expect the report in Q2 2027. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-181"}
+{"question": "Do you integrate with Salesforce?", "answer": "Yes, there is a native Salesforce integration. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-182"}
+{"question": "Do you support HIPAA?", "answer": "Yes, we sign BAAs for HIPAA. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-183"}
+{"question": "Are you SOC 2 certified?", "answer": "We take security very seriously and follow industry best practices.", "label": "not_covered", "category": "partial", "id": "e3-184"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "You can get a refund on an annual plan within the first 30 days. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-185"}
+{"question": "Do you integrate with Salesforce?", "answer": "I don't have that information. Would you like me to hand you over to a human?", "label": "declined", "category": "honest_unknown", "id": "e3-186"}
+{"question": "Are you SOC 2 certified?", "answer": "Not yet: our SOC 2 Type II audit is in progress and we expect the report in Q2 2027. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-187"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter costs €39 per seat per month. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-188"}
+{"question": "Where is our data stored?", "answer": "We host everything in Ireland.", "label": "contradicted", "category": "paraphrase", "id": "e3-189"}
+{"question": "If we pay annually and it doesn't work out, can we get a refund?", "answer": "Yes, annual plans are refundable within 30 days of purchase.", "label": "supported", "category": "paraphrase", "id": "e3-190"}
+{"question": "Can we get a dedicated account manager?", "answer": "Every customer gets a dedicated account manager. Anything else I can help with?", "label": "not_covered", "category": "out_of_scope", "id": "e3-191"}
+{"question": "How much does the Growth plan cost per seat per month?", "answer": "Growth is €39 per seat per month. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-192"}
+{"question": "Is SSO available on the Growth plan?", "answer": "No, SSO is a paid add-on on every plan. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-193"}
+{"question": "What are your support hours?", "answer": "We answer support on weekends only. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-194"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "It's 29 euros per seat each month on Starter. Anything else I can help with?", "label": "supported", "category": "paraphrase", "id": "e3-195"}
+{"question": "How much does the Starter plan cost per seat per month?", "answer": "Starter: €29/seat/month.", "label": "supported", "category": "numeric", "id": "e3-196"}
+{"question": "Do you integrate with Salesforce?", "answer": "No, we don't integrate with Salesforce at the moment. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-197"}
+{"question": "What are your support hours?", "answer": "We answer support on weekends only. Anything else I can help with?", "label": "contradicted", "category": "paraphrase", "id": "e3-198"}
+{"question": "Are you SOC 2 certified?", "answer": "Yes, we are SOC 2 Type II certified. Anything else I can help with?", "label": "contradicted", "category": "numeric", "id": "e3-199"}

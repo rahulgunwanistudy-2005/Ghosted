@@ -138,6 +138,12 @@
 	select {
 		font: inherit;
 	}
+	ul:not(.list-none) {
+		list-style: disc;
+	}
+	ol:not(.list-none) {
+		list-style: decimal;
+	}
 }
 
 @layer components {
