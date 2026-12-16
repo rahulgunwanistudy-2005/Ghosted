@@ -1,0 +1,28 @@
+# One origin for the web app and the API, so the session cookie stays first-party.
+# Set GHOSTED_SITE to your domain for automatic HTTPS, or leave :80 for local use.
+{$GHOSTED_SITE::80} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8010 {
+			flush_interval -1
+		}
+	}
+	handle /healthz {
+		reverse_proxy api:8010
+	}
+
+	handle {
+		root * /srv
+		try_files {path} {path}.html {path}/index.html /200.html
+		file_server
+		header /_app/immutable/* Cache-Control "public, max-age=31536000, immutable"
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+}

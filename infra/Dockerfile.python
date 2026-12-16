@@ -1,0 +1,17 @@
+# API (with embedded worker), standalone worker, and Northwind share one image.
+FROM python:3.12-slim-bookworm AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir uv==0.9.*
+WORKDIR /app
+COPY pyproject.toml uv.lock alembic.ini ./
+COPY packages packages
+COPY services services
+COPY apps/lab apps/lab
+COPY evals evals
+RUN uv sync --frozen --all-packages --no-dev --python 3.12
+# Chromium for the form and chat door engines.
+RUN .venv/bin/playwright install --with-deps chromium
+ENV PATH="/app/.venv/bin:$PATH" GHOSTED_HOST=0.0.0.0 GHOSTED_LAB_HOST=0.0.0.0
+EXPOSE 8010 8100
+CMD ["sh", "-c", "alembic upgrade head && python -m ghosted_api"]

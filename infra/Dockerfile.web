@@ -1,0 +1,10 @@
+FROM node:22-slim AS build
+WORKDIR /web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci
+COPY apps/web ./
+RUN npm run build
+
+FROM caddy:2-alpine
+COPY --from=build /web/build /srv
+COPY infra/Caddyfile /etc/caddy/Caddyfile

@@ -5,7 +5,7 @@ API_PORT ?= 8010
 LAB_PORT ?= 8100
 PY_SRC := packages/engine/src services/api/src services/worker/src apps/lab/src evals/src
 
-.PHONY: install lint fmt typecheck test test-all migrate check web-check dev evals evals-smoke
+.PHONY: install lint fmt typecheck test test-all migrate check web-check dev evals evals-smoke diagrams visual-qa
 
 install:
 	env -u VIRTUAL_ENV uv sync --all-packages --python 3.12
@@ -51,3 +51,9 @@ evals:
 
 evals-smoke:
 	$(UV) python -m ghosted_evals smoke
+
+diagrams:
+	$(UV) python docs/diagrams/render.py docs/architecture.md docs/diagrams components,shop-lifecycle,door-run-sequence apps/web/node_modules/mermaid/dist/mermaid.min.js
+
+visual-qa:
+	$(UV) python apps/web/scripts/visual_qa.py $(SHOP) design/qa/after

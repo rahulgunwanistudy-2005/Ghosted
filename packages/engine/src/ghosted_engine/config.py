@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:3b"
     llm_timeout_s: float = 60.0
-    adjudicate_batch_size: int = Field(default=4, ge=1, le=10)
+    adjudicate_batch_size: int = Field(default=1, ge=1, le=10)
 
     resend_api_key: SecretStr = SecretStr("")
     resend_from: str = ""
@@ -49,6 +49,7 @@ class Settings(BaseSettings):
     seed_imap_password: SecretStr = SecretStr("")
 
     lab_base_url: str = "http://localhost:8100"
+    lab_inbound_base_url: str = ""  # where Northwind posts replies; defaults to public_base_url
     lab_compression: float = Field(default=1080.0, gt=0)
     lab_bot_model: bool = False
     embedded_worker: bool = True

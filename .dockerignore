@@ -1,0 +1,12 @@
+.git
+.venv
+**/node_modules
+**/.svelte-kit
+apps/web/build
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+design/qa
+evals/reports/runs
+.env
