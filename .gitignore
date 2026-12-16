@@ -32,3 +32,5 @@ design/pack-src/
 test-results/
 playwright-report/
 .DS_Store
+apps/web/build/
+apps/web/test-results/

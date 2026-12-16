@@ -36,6 +36,16 @@ class ShopCreated(BaseModel):
     id: uuid.UUID
 
 
+class ShopSummaryOut(BaseModel):
+    id: uuid.UUID
+    mode: str
+    domain: str
+    scenario: str | None
+    state: str
+    created_at: datetime
+    ghosting_score: int | None
+
+
 class ClaimOut(BaseModel):
     id: uuid.UUID
     text: str

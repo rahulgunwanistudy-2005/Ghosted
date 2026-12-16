@@ -1,0 +1,130 @@
+{
+ "note": "Recorded from a Lab run against Northwind Signals, a fictional company. Scenario: typical.",
+ "shop_id": "e8a81ed7-c374-4738-8518-c4143ce40ea9",
+ "recorded_at": "2026-12-26T16:06:36.010440Z",
+ "ghosting_score": 67,
+ "revenue_at_risk_monthly": 97901.0,
+ "doors": [
+  {
+   "id": "c7c98fe2-936f-4952-9a57-1f5289896efd",
+   "door": "trial_signup",
+   "window": "weekday_morning",
+   "state": "answered",
+   "steps": [],
+   "blocked_reason": null,
+   "error": null,
+   "knocked_at_sim": "2026-12-14T09:27:55.168200Z",
+   "first_reply_at_sim": "2026-12-14T09:32:46Z",
+   "first_reply_kind": "auto_reply",
+   "first_human_reply_at_sim": null,
+   "facts": {},
+   "has_screenshot": true
+  },
+  {
+   "id": "364fdfcd-9ecb-4df1-9c67-ec148f56b921",
+   "door": "sales_inbox",
+   "window": "weekday_morning",
+   "state": "ghosted",
+   "steps": [],
+   "blocked_reason": null,
+   "error": null,
+   "knocked_at_sim": "2026-12-14T08:19:31.670400Z",
+   "first_reply_at_sim": null,
+   "first_reply_kind": null,
+   "first_human_reply_at_sim": null,
+   "facts": {},
+   "has_screenshot": false
+  },
+  {
+   "id": "3ebc676f-d7d1-4add-a477-37ab93bae9ff",
+   "door": "demo_form",
+   "window": "weekday_morning",
+   "state": "answered",
+   "steps": [],
+   "blocked_reason": null,
+   "error": null,
+   "knocked_at_sim": "2026-12-14T09:35:25.811160Z",
+   "first_reply_at_sim": "2026-12-14T09:37:09Z",
+   "first_reply_kind": "auto_reply",
+   "first_human_reply_at_sim": "2026-12-15T11:36:39Z",
+   "facts": {},
+   "has_screenshot": true
+  },
+  {
+   "id": "fec3cf3c-a485-4969-8abd-9b6866acd3d6",
+   "door": "chat_widget",
+   "window": "weekday_morning",
+   "state": "answered",
+   "steps": [],
+   "blocked_reason": null,
+   "error": null,
+   "knocked_at_sim": "2026-12-14T09:27:25.904520Z",
+   "first_reply_at_sim": null,
+   "first_reply_kind": null,
+   "first_human_reply_at_sim": null,
+   "facts": {},
+   "has_screenshot": true
+  },
+  {
+   "id": "ae1f51e8-92cb-42b0-b1b0-423e5ddb4a09",
+   "door": "support_inbox",
+   "window": "weekday_morning",
+   "state": "answered",
+   "steps": [],
+   "blocked_reason": null,
+   "error": null,
+   "knocked_at_sim": "2026-12-14T08:37:15.082680Z",
+   "first_reply_at_sim": "2026-12-14T08:38:32Z",
+   "first_reply_kind": "auto_reply",
+   "first_human_reply_at_sim": null,
+   "facts": {},
+   "has_screenshot": false
+  }
+ ],
+ "messages": [
+  {
+   "id": "d1d5b74b-eeaf-4528-a2e7-082f4e1a32b3",
+   "door": "support_inbox",
+   "direction": "in",
+   "kind": "auto_reply",
+   "subject": "[#4821] We received your request",
+   "received_at_sim": "2026-12-14T08:38:32Z"
+  },
+  {
+   "id": "526f6bbe-b63f-4390-87e2-bcb36ed0a767",
+   "door": "trial_signup",
+   "direction": "in",
+   "kind": "auto_reply",
+   "subject": "Verify your email address",
+   "received_at_sim": "2026-12-14T09:32:46Z"
+  },
+  {
+   "id": "02f658b8-0282-49b4-b832-1e12dd82d4cf",
+   "door": "demo_form",
+   "direction": "in",
+   "kind": "auto_reply",
+   "subject": "Thanks for your interest in Northwind Signals",
+   "received_at_sim": "2026-12-14T09:37:09Z"
+  },
+  {
+   "id": "7eeab75a-6d89-4ad6-a5fe-9442e450ef00",
+   "door": "demo_form",
+   "direction": "in",
+   "kind": "human",
+   "subject": "Re: your Northwind demo request",
+   "received_at_sim": "2026-12-15T11:36:39Z"
+  },
+  {
+   "id": "b7a7579d-0d86-4fd8-ba76-162011a1266f",
+   "door": "demo_form",
+   "direction": "in",
+   "kind": "marketing",
+   "subject": "5 ways revenue teams use buying signals",
+   "received_at_sim": "2026-12-16T11:36:39Z"
+  }
+ ],
+ "chat": {
+  "answers": 10,
+  "contradicted": 2
+ }
+}

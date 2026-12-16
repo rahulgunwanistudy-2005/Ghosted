@@ -57,6 +57,7 @@ from ghosted_api.schemas import (
     PredictionsIn,
     ReplyKindIn,
     ShopOut,
+    ShopSummaryOut,
     VerdictOut,
 )
 
@@ -92,7 +93,7 @@ def _require_draft(shop: Shop) -> None:
 
 
 @router.get("")
-async def list_shops(session: SessionDep, user: MaybeUserDep) -> list[dict[str, str]]:
+async def list_shops(session: SessionDep, user: MaybeUserDep) -> list[ShopSummaryOut]:
     if user is None:
         return []
     rows = (
@@ -104,14 +105,15 @@ async def list_shops(session: SessionDep, user: MaybeUserDep) -> list[dict[str, 
         )
     ).scalars()
     return [
-        {
-            "id": str(s.id),
-            "mode": s.mode,
-            "domain": s.domain,
-            "state": s.state,
-            "created_at": s.created_at.isoformat(),
-            "score": str((s.report or {}).get("ghosting_score", "")),
-        }
+        ShopSummaryOut(
+            id=s.id,
+            mode=s.mode,
+            domain=s.domain,
+            scenario=s.scenario,
+            state=s.state,
+            created_at=s.created_at,
+            ghosting_score=(s.report or {}).get("ghosting_score"),
+        )
         for s in rows
     ]
 
