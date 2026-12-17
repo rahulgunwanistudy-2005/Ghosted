@@ -47,7 +47,7 @@ Mystery shopping is an established practice when the business commissions it. Gh
 - **Offline or human-only chat widgets** are reported as offline; the handoff wait is bounded.
 - **Spam placement** is checked with a single Gmail seed. Outlook filtering can differ and is listed as a coverage gap.
 - **One sample.** One buyer knocks once per window; a single shop can catch a bad day.
-- **Model error rates** (from `evals/reports/latest.md`): reply-type classification macro F1 and adjudication accuracy are reported there with every miss listed. With the local 3B open-weight model these are below the bars we set (see the eval report); a larger free model (Groq) is configured as the primary when a key is present. Every model verdict can be challenged, and failed model calls become "Needs your review", never a guess.
+- **Model error rates** (from `evals/reports/latest.md`, open-weight `qwen2.5:7b`): reply-type macro F1 0.991; supported vs contradicted accuracy 0.986; not-covered recall 0.79, below our 0.90 bar, because an evasive answer ("we take security very seriously") to a SOC 2 question is judged "contradicted" rather than "not covered". On the smaller `qwen2.5:3b` the figures are much lower (see `docs/ai-disclosure.md`). Every model verdict can be challenged, and failed model calls become "Needs your review", never a guess.
 - **Revenue at risk** multiplies the founder's own estimates by response-time effects from cited studies (HBR 2011 as cited by RevenueHero 2024; Clay 2026). It is an order of magnitude, not a forecast.
 
 ## Bias and failure cases

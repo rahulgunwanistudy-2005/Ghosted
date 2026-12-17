@@ -20,7 +20,7 @@ Works on any Linux VM with 2 GB RAM and Docker, for example an Oracle Cloud Alwa
    - `web` (Caddy) serves the app and proxies `/api` on port 8080 (and 443 when `GHOSTED_SITE` is a domain).
    - `api` runs migrations, then the API with the embedded job runner.
    - `lab` runs Northwind Signals; only the API talks to it.
-   - `ollama` pulls `qwen2.5:3b` on first start (about 2 GB). Already run Ollama on the host? Drop `--profile ollama` and set `GHOSTED_OLLAMA_BASE_URL=http://host.docker.internal:11434`.
+   - `ollama` pulls `qwen2.5:7b` on first start (about 4.7 GB; it needs about 6 GB of free RAM. On smaller machines set `GHOSTED_OLLAMA_MODEL=qwen2.5:3b` and expect the weaker eval numbers in the AI disclosure). Already run Ollama on the host? Drop `--profile ollama` and set `GHOSTED_OLLAMA_BASE_URL=http://host.docker.internal:11434`.
 
 3. **Check**
    ```bash

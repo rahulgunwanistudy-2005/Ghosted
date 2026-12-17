@@ -19,7 +19,7 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile ollama up -
 open http://localhost:8080/lab
 ```
 
-`make_env.sh` writes `.env` with fresh secrets and a local open-weight model (Ollama, `qwen2.5:3b`). For better verdicts, add a free Groq key and set `GHOSTED_LLM_CHAIN=groq,ollama`. Full deployment, HTTPS and the Cloudflare inbound email worker: [infra/DEPLOY.md](infra/DEPLOY.md).
+`make_env.sh` writes `.env` with fresh secrets and a local open-weight model (Ollama, `qwen2.5:7b`, about 6 GB of RAM; `qwen2.5:3b` fits smaller machines with weaker verdicts). A free Groq key with `GHOSTED_LLM_CHAIN=groq,ollama` moves the model calls off the machine. Full deployment, HTTPS and the Cloudflare inbound email worker: [infra/DEPLOY.md](infra/DEPLOY.md).
 
 ## Develop
 

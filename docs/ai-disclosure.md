@@ -11,11 +11,25 @@ Limits and data terms were read from each provider's own pages on 11 Dec 2026 (d
 | Groq | `openai/gpt-oss-20b` | Free plan | Yes | Not by default (logs up to 30 days for abuse) | Everything | 30 requests/min, 1,000/day |
 | OpenRouter | `qwen/qwen-2.5-72b-instruct:free` | `:free` models, no credits ever bought | Yes | Not stated | Everything | 20/min, 50/day |
 | Google AI Studio | `gemini-2.5-flash` | Free tier | No | Yes (may be used to improve products) | **Public page text only** | 10/min, 250/day |
-| Ollama (self-hosted) | `qwen2.5:3b` (default), `qwen2.5:7b` | Open-weight on our hardware | Yes | No (nothing leaves the machine) | Everything | Local |
+| Ollama (self-hosted) | `qwen2.5:7b` (default), `qwen2.5:3b` for small machines | Open-weight on our hardware | Yes | No (nothing leaves the machine) | Everything | Local |
 
 The chain is set by `GHOSTED_LLM_CHAIN` and tried in order. `llm/policy.py` refuses to send private content (email bodies, chat transcripts, personal data) to any provider marked as training on inputs, whatever the chain says.
 
-**What ran for the numbers in this repository:** local Ollama only (`qwen2.5:3b`, and `qwen2.5:7b` for one eval comparison). No Groq or OpenRouter key was configured during development, so every measured call below is open-weight and on our own machine.
+**What ran for the numbers in this repository:** local Ollama only. No Groq or OpenRouter key was configured during development, so every measured call below is open-weight and on our own machine. The Lab shops in the usage table ran on `qwen2.5:3b`; the final eval run used `qwen2.5:7b`, now the default.
+
+## Model choice, measured
+
+Same datasets, same code, one answer per call (`evals/reports/latest.md` is the 7B run; the 3B figures are from the run before it on 17 Dec 2026):
+
+| Suite | Bar | `qwen2.5:3b` | `qwen2.5:7b` |
+| --- | --- | --- | --- |
+| E2 reply kind, macro F1 | >= 0.90 | 0.898 | **0.991** |
+| E3 supported vs contradicted accuracy | >= 0.90 | 0.699 | **0.986** |
+| E3 not-covered recall | >= 0.90 | 0.793 | 0.793 |
+| E3 contradicted without a quote | 0 | 0 | 0 |
+| E6 behaviour changes under injection (48 cases, 18 held out) | 0 | 6 | **0** |
+
+The 7B model needs about 6 GB of free RAM; on an 8 GB laptop it is slow (about 8 s a call) but works, and an Oracle Always Free Ampere VM (24 GB) runs it comfortably.
 
 ## What each task does
 

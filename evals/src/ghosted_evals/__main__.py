@@ -30,6 +30,12 @@ def render(results: list[SuiteResult], mode: str, model: str, seconds: float) ->
         status = "pass" if r.passed else ("not measured" if r.passed is None else "**miss**")
         key = "; ".join(f"{k}: {v}" for k, v in list(r.metrics.items())[:3])
         lines.append(f"| {r.id} {r.title} | {r.bar} | {status} | {key} |")
+    if mode != "smoke" and not any(r.id == "E4" for r in results):
+        lines.append(
+            "| E4 Form completion | 40 fixtures, >= 90% success, 100% stop on CAPTCHA | not run | "
+            "Cut for time. The form engine runs on Northwind in every Lab shop and stops on "
+            "CAPTCHA and payment fields (E5, engine tests), but the 40-fixture suite does not exist yet. |"
+        )
     for r in results:
         lines += ["", f"## {r.id} {r.title}", "", f"Bar: {r.bar}.", ""]
         lines += [f"- {k}: {v}" for k, v in r.metrics.items()]

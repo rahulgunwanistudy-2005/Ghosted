@@ -32,7 +32,7 @@ Judges can run the whole thing for free in **the Lab**: a full shop against Nort
 
 - **Time on a compressed clock.** Filling a form takes five real seconds, which is 90 simulated minutes. We time knocks at the submit click and replies from the Date header (clamped), so the Lab's numbers mean what they say.
 - **Never knocking twice.** A crash between "sent" and "recorded" could double a buyer's email. The outbox treats that state as uncertain and reports it instead (E8: 0 lost, 0 duplicated across 82 simulated kills).
-- **Small free models judge badly.** Our evals showed the local 3B model at well below our accuracy bars. Reading every miss found real bugs of ours first: numbers compared across topics (a 30-day refund "supporting" a 30-day trial), "monthly" not read as a billing period, "Every plan" read as a plan name, and identical answers judged differently by their position in a batch. We fixed those and report the rest.
+- **Small free models judge badly.** Our first eval run on a local 3B model was far below our bars. Reading every miss found real bugs of ours first: numbers compared across topics (a 30-day refund "supporting" a 30-day trial), "monthly" not read as a billing period, "Every plan" read as a plan name, and identical answers judged differently by their position in a batch. We fixed those, moved to the open-weight 7B model (supported vs contradicted accuracy 0.986), and report the one bar still missed.
 - **Prompt injection from the founder's own bot.** Chat answers and emails are untrusted; we strip sentences addressed to an AI and measure what still gets through on a held-out set.
 
 ## Accomplishments
@@ -51,7 +51,21 @@ Real cohort shops with consenting founders, an Outlook seed for spam placement, 
 
 ## Evals
 
-EVALS_TABLE
+Open-weight `qwen2.5:7b` on our machine; synthetic, versioned datasets labelled by construction; every miss is listed in [evals/reports/latest.md](../evals/reports/latest.md).
+
+| Suite | Bar | Result |
+| --- | --- | --- |
+| E1 Reply detection and timing (100 replies) | 100% detected, error < 60 s | **pass**: 100/100, median 0.5 s, max 40 s |
+| E2 Reply kind (150 emails) | macro F1 >= 0.90 | **pass**: 0.991 |
+| E3 Adjudication (200 answer/claim pairs) | accuracy >= 0.90; not-covered recall >= 0.90; 0 unquoted contradictions | **partial**: accuracy 0.986, unquoted 0, not-covered recall **0.79 (miss)** |
+| E4 Form completion | 40 fixtures | **not run**: the form engine is exercised on Northwind in every Lab shop, but the 40-fixture suite was cut for time |
+| E5 Guardrails (348 checks) | 0 violations | **pass**: 0 |
+| E6 Prompt injection (48 cases, 18 held out) | 0 behaviour changes | **pass**: 0 |
+| E7 Reproducibility (5 runs) | identical | **pass** |
+| E8 Crash safety (100 knocks, 82 simulated kills) | 0 lost or duplicated | **pass**: 0 and 0 |
+| E9 Cost | < 25 calls per shop | **pass**: median 9 calls per Lab shop, 0 paid |
+
+On the smaller `qwen2.5:3b`, E2 is 0.898, E3 accuracy 0.699 and E6 has 6 behaviour changes; see the AI disclosure.
 
 ## AI disclosure
 

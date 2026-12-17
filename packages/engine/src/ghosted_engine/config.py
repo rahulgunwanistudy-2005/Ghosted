@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-2.5-flash"
     ollama_base_url: str = "http://localhost:11434"
-    ollama_model: str = "qwen2.5:3b"
+    ollama_model: str = "qwen2.5:7b"
     llm_timeout_s: float = 60.0
     adjudicate_batch_size: int = Field(default=1, ge=1, le=10)
 
