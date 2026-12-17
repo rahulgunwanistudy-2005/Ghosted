@@ -87,3 +87,27 @@ jobs:
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
           ./gitleaks detect --source . --config .gitleaks.toml --redact --verbose
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (SHA-256 repository; actions/checkout does not support it)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Build and start the stack (no local model)
+        run: |
+          ./infra/make_env.sh
+          docker compose -f infra/docker-compose.yml --env-file .env up -d --build db api lab web
+      - name: Health through Caddy, web page, Lab endpoint
+        run: |
+          for i in $(seq 1 60); do curl -fsS localhost:8080/healthz && break; sleep 5; done
+          curl -fsS localhost:8080/ | grep -q "Two-thirds of companies"
+          curl -fsS localhost:8080/api/trust | grep -q '"paid_calls":0'
+          id=$(curl -fsS -X POST localhost:8080/api/lab/shops -H 'content-type: application/json' -d '{"scenario":"ghost_town"}' | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
+          curl -fsS localhost:8080/api/shops/$id | grep -q '"mode":"lab"'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml --env-file .env logs --tail 80
