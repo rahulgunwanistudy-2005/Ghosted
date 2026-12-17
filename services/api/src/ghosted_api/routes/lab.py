@@ -36,7 +36,7 @@ async def create_lab_shop(
             "compression": settings.lab_compression,
             "anchor_real": now.isoformat(),
             "anchor_sim": lab_sim_anchor(now).isoformat(),
-            "inbound_url": f"{settings.public_base_url.rstrip('/')}/api/inbound/lab",
+            "inbound_url": f"{(settings.lab_inbound_base_url or settings.public_base_url).rstrip('/')}/api/inbound/lab",
         }
     ).encode()
     ts = int(time.time())
