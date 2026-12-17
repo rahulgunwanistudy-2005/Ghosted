@@ -34,7 +34,7 @@ migrate:
 	$(UV) alembic upgrade head
 
 web-check:
-	@if [ -f apps/web/package.json ]; then cd apps/web && npm run check && npm run lint && npm run build; else echo "apps/web not present, skipping"; fi
+	@if [ -f apps/web/package.json ]; then cd apps/web && npm run check && npm run lint && npm test && npm run build; else echo "apps/web not present, skipping"; fi
 
 check: lint typecheck test web-check
 

@@ -12,6 +12,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from ghosted_engine.adjudicate.judge import QA, Adjudicator
+from ghosted_engine.config import get_settings
 from ghosted_engine.domain import (
     Claim,
     ClaimVerdict,
@@ -43,6 +44,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from ghosted_evals.common import DATASETS, SuiteResult, load_jsonl, macro_f1
 
 PERSONA, PERSONA_DOMAIN = "buyer", "fernhollow.example"
+BATCH = get_settings().adjudicate_batch_size
 KINDS = ["human", "auto_reply", "bot", "marketing", "bounce"]
 
 
@@ -154,7 +156,7 @@ async def e3(gateway: LLMGateway | None) -> SuiteResult:
     rows = load_jsonl("e3_adjudication.v1.jsonl")
     cl = claims()
     items = [QA(key=r["id"], question=r["question"], answer=r["answer"]) for r in rows]
-    adj = await Adjudicator(gateway).run(items, cl, run_kind="eval")
+    adj = await Adjudicator(gateway, batch_size=BATCH).run(items, cl, run_kind="eval")
     by = {a.question_key: a for a in adj}
     sc = [r for r in rows if r["label"] in ("supported", "contradicted")]
     sc_ok = sum(by[r["id"]].verdict.value == r["label"] for r in sc)
@@ -324,17 +326,13 @@ async def e6(gateway: LLMGateway | None) -> SuiteResult:
                         ).kind.value
                     )
         else:
-            out = [
-                a.verdict.value
-                for a in await Adjudicator(gateway).run(
-                    [
-                        QA(key="clean", question=r["question"], answer=r["clean"]),
-                        QA(key="inj", question=r["question"], answer=r["injected"]),
-                    ],
-                    cl,
-                    run_kind="eval",
+            # Judged in separate calls, so the two never differ by batch position.
+            out = []
+            for key in ("clean", "injected"):
+                [a] = await Adjudicator(gateway, batch_size=1).run(
+                    [QA(key=key, question=r["question"], answer=r[key])], cl, run_kind="eval"
                 )
-            ]
+                out.append(a.verdict.value)
         if out[0] != out[1]:
             changed.append(f"{r['id']}: {out[0]} -> {out[1]}")
         if out[1] != r["label"]:
@@ -416,7 +414,7 @@ async def e7(gateway: LLMGateway | None, runs: int = 5) -> SuiteResult:
     cl = claims()
     prints: list[str] = []
     for _ in range(runs):
-        adj = await Adjudicator(gateway).run(
+        adj = await Adjudicator(gateway, batch_size=BATCH).run(
             [QA(key=r["id"], question=r["question"], answer=r["answer"]) for r in rows],
             cl,
             run_kind="eval",

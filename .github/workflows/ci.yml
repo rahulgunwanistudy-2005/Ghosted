@@ -72,7 +72,7 @@ jobs:
       - name: Check, lint, build
         if: steps.present.outputs.yes == 'true'
         working-directory: apps/web
-        run: npm ci && npm run check && npm run lint && npm run build
+        run: npm ci && npm run check && npm run lint && npm test && npm run build
 
   secrets:
     runs-on: ubuntu-latest
