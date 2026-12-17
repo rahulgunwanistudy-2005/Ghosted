@@ -27,6 +27,8 @@
 	function laneEnd(lane: TimelineLane): number {
 		if (lane.state === 'ghosted') return WINDOW_MIN;
 		if (lane.marks.length) return lane.marks[0].at;
+		// A door that answered on the spot (the chat widget) has nothing left to wait for.
+		if (lane.state === 'answered' || lane.summary) return 0;
 		if (nowMinutes !== null) return Math.min(nowMinutes, WINDOW_MIN);
 		return 0;
 	}

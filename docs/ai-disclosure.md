@@ -52,6 +52,8 @@ The 7B model needs about 6 GB of free RAM; on an 8 GB laptop it is slow (about 8
 
 **Per Lab shop** (uncached calls, 6 shops): median 9 calls and about 6,200 tokens; maximum 10 calls. A real shop runs the same pipeline plus form mapping on an unfamiliar form, so we expect it to stay under the 25-call bar; no real shop has been measured yet. Failed calls are retried on the next provider; if all fail, the item becomes "Needs your review", never a guess.
 
+With the current defaults (7B model, one answer per call) a Lab shop measured on 17 Dec 2026 took 13 uncached calls (8 extraction, 5 adjudication; replies were all decided by rules) and 7,912 tokens.
+
 Eval runs are recorded separately (`run_kind = eval`) and are not included above.
 
 ## AI-assisted building
