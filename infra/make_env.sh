@@ -7,7 +7,6 @@ rand() { python3 -c 'import secrets; print(secrets.token_urlsafe(32))'; }
 sed -e "s|^GHOSTED_SECRET_KEY=.*|GHOSTED_SECRET_KEY=$(rand)|" \
     -e "s|^GHOSTED_MIME_ENCRYPTION_KEY=.*|GHOSTED_MIME_ENCRYPTION_KEY=$(rand)|" \
     -e "s|^GHOSTED_INBOUND_HMAC_SECRET=.*|GHOSTED_INBOUND_HMAC_SECRET=$(rand)|" \
-    -e "s|^GHOSTED_DATABASE_URL=.*|GHOSTED_DATABASE_URL=postgresql+asyncpg://ghosted:ghosted@db/ghosted|" \
     -e "s|^GHOSTED_PERSONA_DOMAIN=$|GHOSTED_PERSONA_DOMAIN=fernhollow.example|" \
     -e "s|^GHOSTED_LLM_CHAIN=.*|GHOSTED_LLM_CHAIN=ollama|" \
     .env.example > .env
