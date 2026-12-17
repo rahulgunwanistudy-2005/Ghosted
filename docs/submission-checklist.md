@@ -23,7 +23,9 @@ Everything below needs a person: an account, a payment-free sign-up, a recording
 
 ## Already done
 
-- CI green on `main`: ruff, mypy --strict, 58 engine/API/Lab tests, vitest, eval smoke, gitleaks, web build.
-- Evals E1 to E9 in `evals/reports/latest.md`, misses listed.
+- CI green on `main`: ruff, mypy --strict, 76 Python tests, vitest, eval smoke, gitleaks, web build, and a Compose job that builds the images, starts the stack and checks it through Caddy.
+- Tag `demo-freeze` marks the build for judging (`git checkout demo-freeze`).
+- Evals in `evals/reports/latest.md` on open-weight `qwen2.5:7b`: E1, E2, E5 to E9 pass; E3 passes accuracy (0.986) but misses not-covered recall (0.79); E4 not run.
+- Lighthouse on the landing page: performance 90, accessibility 100.
 - Visual QA at 1440 and 390 px, light and dark: `design/qa/`.
 - All documents linked from `README.md`.
