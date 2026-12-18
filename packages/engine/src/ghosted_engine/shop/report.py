@@ -115,6 +115,9 @@ def observe(
     return obs
 
 
+AUTOMATED = frozenset({ReplyKind.AUTO_REPLY, ReplyKind.BOT, ReplyKind.MARKETING})
+
+
 def outcome_label(o: DoorObservation) -> str:
     if o.state in (DoorState.BLOCKED, DoorState.NOT_FOUND, DoorState.FAILED):
         return o.state.value.replace("_", " ")
@@ -145,9 +148,14 @@ def prediction_checks(
             o.first_human_reply_minutes if door is not Door.TRIAL_SIGNUP else o.first_reply_minutes
         )
         actual = outcome_label(o)
-        if p.expected_reply_minutes is not None and actual_minutes is None:
+        if o.state in (DoorState.BLOCKED, DoorState.NOT_FOUND, DoorState.FAILED):
+            note = "Not tested, so there is nothing to compare."
+        elif p.expected_reply_minutes is not None and actual_minutes is None:
+            expected = _fmt_minutes(p.expected_reply_minutes)
             note = (
-                f"You expected a reply within {_fmt_minutes(p.expected_reply_minutes)}. None came."
+                f"You expected a person within {expected}. Only an automated message came."
+                if o.first_reply_kind in AUTOMATED and not o.bounced
+                else f"You expected a reply within {expected}. None came."
             )
         elif p.expected_reply_minutes is not None and actual_minutes is not None:
             ratio = actual_minutes / max(p.expected_reply_minutes, 1)
