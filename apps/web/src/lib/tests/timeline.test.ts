@@ -70,7 +70,7 @@ describe('lanesFrom', () => {
 			answers: 10,
 			contradicted: 2
 		});
-		expect(lanes[0].note).toBe('CAPTCHA on the form');
+		expect(lanes[0].note).toBe('Blocked, not tested: CAPTCHA on the form');
 		expect(lanes[0].knocked).toBe(false);
 		expect(lanes[1].summary).toBe('2 of 10 answers contradict the site');
 		expect(lanes[1].contradicted).toBe(true);
