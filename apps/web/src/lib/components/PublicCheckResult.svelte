@@ -10,36 +10,30 @@
 	);
 	const good = new Set(['ok', 'strict', 'enforced']);
 	const found = $derived(doors.filter((d) => d.found).length);
+	const dnsIssues = $derived(r.dns.filter((f) => !good.has(f.verdict)).length);
 </script>
 
 <section aria-labelledby="pc-title" class="mt-10">
 	<div class="flex flex-wrap items-baseline justify-between gap-3">
 		<h2 id="pc-title" class="m-0 text-2xl">{r.domain}</h2>
-		<p class="hint m-0">
-			Read {r.pages_fetched.length} public page{r.pages_fetched.length === 1 ? '' : 's'} on {date(
-				r.checked_at
-			)}.
-			{#if check.cached}Cached result; the next fresh check is possible after {date(
-					check.next_fresh_check_at
-				)}.{/if}
-		</p>
+		{#if check.cached}<p class="hint m-0">Cached result; the next fresh look is possible after {date(check.next_fresh_check_at)}.</p>{/if}
 	</div>
 
 	<p class="prose-col mt-3 text-md">
-		Ghosted found <span class="data">{found}</span> of <span class="data">5</span> doors a buyer
-		can knock on. This check only reads public pages and DNS; it does not knock. A full shop
-		knocks on each door and watches for 72 hours.
+		A buyer can knock on <span class="data">{found}</span> of <span class="data">5</span> doors
+		here. Whether anyone answers is the part this cannot tell you: nobody was contacted. A full
+		shop sends the buyer through each door and watches for 72 hours.
 	</p>
 
-	<div class="mt-8 grid gap-10 lg:grid-cols-2">
+	<div class="mt-8 max-w-[48rem]">
 		<div>
-			<h3 class="ui m-0 text-base font-semibold">Doors</h3>
+			<h3 class="ui m-0 text-base font-semibold">The doors a buyer would find</h3>
 			<ul class="m-0 mt-3 list-none divide-y divide-rule border-y border-rule p-0">
 				{#each doors as d (d.door)}
 					<li class="grid grid-cols-[9rem_1fr] gap-4 py-3">
 						<span class="ui text-sm font-medium" class:text-muted={!d.found}>{DOOR_LABEL[d.door]}</span>
 						<span class="text-[0.95rem]">
-							{#if d.blocked_reason}<span class="ui text-sm text-warn">Blocked: {d.blocked_reason}.</span>
+							{#if d.blocked_reason}<span class="ui text-sm text-warn">Blocked, a buyer cannot get through: {d.blocked_reason}.</span>
 							{/if}
 							<span class:text-muted={!d.found}>{d.detail}</span>
 							{#if d.vendor}<span class="ui block text-xs text-muted">Detected: {d.vendor}</span>{/if}
@@ -50,8 +44,8 @@
 			</ul>
 		</div>
 
-		<div>
-			<h3 class="ui m-0 text-base font-semibold">Email authentication</h3>
+		<details class="mt-10 border-t border-rule pt-4">
+			<summary class="ui cursor-pointer text-base font-semibold">Technical details: email authentication{#if dnsIssues} ({dnsIssues} record{dnsIssues === 1 ? '' : 's'} that can send your replies to spam){/if}</summary>
 			<table class="mt-3 w-full border-collapse border-y border-rule text-left">
 				<thead class="sr-only"><tr><th>Record</th><th>Finding</th></tr></thead>
 				<tbody class="divide-y divide-rule">
@@ -69,7 +63,8 @@
 					{/each}
 				</tbody>
 			</table>
-		</div>
+			<p class="hint mt-3">Read {r.pages_fetched.length} public page{r.pages_fetched.length === 1 ? '' : 's'} on {date(r.checked_at)}.</p>
+		</details>
 	</div>
 
 	{#if r.friction.length}
@@ -80,7 +75,7 @@
 	{/if}
 
 	{#if r.coverage_gaps.length}
-		<h3 class="ui mt-10 text-base font-semibold">What this check could not see</h3>
+		<h3 class="ui mt-10 text-base font-semibold">What this could not see</h3>
 		<ul class="prose-col mt-2 pl-5 text-muted">
 			{#each r.coverage_gaps as g (g)}<li>{g}</li>{/each}
 		</ul>
