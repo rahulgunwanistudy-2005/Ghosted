@@ -67,7 +67,7 @@ export function lanesFrom(
 						.filter((m) => m.at >= 0)
 						.sort((a, b) => a.at - b.at);
 		let note: string | null = null;
-		if (run.state === 'blocked') note = run.blocked_reason ?? 'Blocked';
+		if (run.state === 'blocked') note = `Blocked, not tested${run.blocked_reason ? `: ${run.blocked_reason}` : ''}`;
 		else if (run.state === 'failed') note = run.error ?? 'Could not be tested';
 		else if (run.state === 'not_found') note = 'Door not found on the site';
 		let summary: string | null = null;

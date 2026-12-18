@@ -13,7 +13,7 @@
 	let width = $state(960);
 	const narrow = $derived(width < 640);
 	const labelW = $derived(narrow ? 0 : 148);
-	const rightPad = $derived(narrow ? 16 : 132);
+	const rightPad = $derived(narrow ? 16 : 150);
 	const track = $derived(Math.max(120, width - labelW - rightPad - 8));
 	const laneH = $derived(narrow ? 60 : 52);
 	const top = 28;
@@ -107,7 +107,7 @@
 							font-size="11"
 							fill={lane.state === 'ghosted' || lane.contradicted ? 'var(--ghost)' : 'var(--muted)'}
 						>
-							{#if lane.state === 'ghosted'}no reply in 72 h
+							{#if lane.state === 'ghosted'}No reply after 72 h
 							{:else if lane.summary}{lane.summary}
 							{:else if lane.marks.length}first reply {minutes(lane.marks[0].at)}
 							{/if}
@@ -184,10 +184,11 @@
 							font-size="12"
 							fill={lane.state === 'ghosted' || lane.contradicted ? 'var(--ghost)' : 'var(--muted)'}
 						>
-							{#if lane.state === 'ghosted'}no reply in 72 h
+							{#if lane.state === 'ghosted'}No reply after 72 h
 							{:else if lane.summary}{lane.contradicted ? 'wrong answers' : 'accurate'}
 							{:else if lane.marks.length}{minutes(lane.marks[0].at)}
 							{:else if lane.state === 'answered'}answered
+							{:else if lane.state === 'blocked'}not tested
 							{:else if lane.knocked && nowMinutes !== null}waiting
 							{/if}
 						</text>
