@@ -39,7 +39,7 @@ Judges can run the whole thing for free in **the Lab**: a full shop against Nort
 
 - A complete, honest loop from domain to report, with the founder in charge at every step that needs judgement.
 - Evals with versioned datasets and every miss listed (see the table below).
-- A full Lab shop costs about nine model calls on an open-weight model and zero paid calls.
+- A full Lab shop costs about a dozen model calls on an open-weight model (13 measured on the default qwen2.5:7b) and zero paid calls.
 
 ## What we learned
 

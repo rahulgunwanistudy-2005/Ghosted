@@ -34,7 +34,7 @@ Fixes are drafts: an acknowledgement email, a routing checklist, knowledge corre
 
 ## Critical-thinking features
 
-- **Prediction before reveal.** The report opens with "What you expected, and what happened", so the founder confronts the gap before reading a score.
+- **Prediction before reveal.** The report opens with "You predicted. Here is what happened.", so the founder confronts the gap (for example "predicted 4 h, actual: never") before any score; the Ghosting Score sits under technical details.
 - **Coverage gaps.** Every report lists what the shop could not see (for example DNS in the Lab, Outlook placement, a door blocked by a CAPTCHA, a reply the model could not classify). A door that could not be tested is not scored as a failure.
 - **"Why this might be wrong."** One buyer, one knock per window; how times are measured; that types come from rules then a model; how many answers need review; that revenue figures are an order of magnitude.
 - **Formulas, inputs and sources on every leak.** Revenue at risk shows the formula, the founder's own inputs and the cited studies.
